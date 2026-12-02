@@ -1,0 +1,38 @@
+{
+  "release_date": "2026-12-02",
+  "atlas6_count": 683,
+  "excluded6_count": 41,
+  "atlas7_count": 164909,
+  "atlas7_partition_counts": {
+    "700": 1,
+    "610": 1,
+    "520": 40,
+    "511": 45,
+    "430": 846,
+    "421": 9426,
+    "331": 27481,
+    "322": 127069
+  },
+  "certificates": {
+    "pure7.json": {
+      "mode": "PURE",
+      "active_zar": {},
+      "lb_clipped_exact": "744111616240139909/787320000000000000",
+      "lb_clipped_dec10": "0.9451196670",
+      "lb_unclipped_exact": "744111617291889629/787320000000000000",
+      "lb_unclipped_dec10": "0.9451196683"
+    },
+    "merged7.json": {
+      "mode": "ZAR",
+      "active_zar": {"1": "194905017/125000000000"},
+      "lb_clipped_exact": "756590780652748747/787320000000000000",
+      "lb_clipped_dec10": "0.9609698479",
+      "lb_unclipped_exact": "756590781053382667/787320000000000000",
+      "lb_unclipped_dec10": "0.9609698484",
+      "balogh_096936_clipped_exact": "93696180448118854943/98415000000000000000",
+      "balogh_096936_clipped_dec10": "0.9520518259",
+      "balogh_096936_unclipped_exact": "93696180498198094943/98415000000000000000",
+      "balogh_096936_unclipped_dec10": "0.9520518264"
+    }
+  }
+}

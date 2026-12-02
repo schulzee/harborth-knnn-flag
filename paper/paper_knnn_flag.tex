@@ -1,0 +1,358 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\crnum}{\operatorname{cr}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{\Large\bfseries Asymptotic Lower Bounds for Harborth's Conjecture on $K_{n,n,n}$ via $m = 7$ Topological Flag Algebras and a Cylindrical Obstruction}
+\author{Thomas Schulze\\
+\small (AI-assisted mathematical research preprint; not yet refereed by a human mathematician; see Section~\ref{sec:verification})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Harborth's conjecture asserts that the crossing number of the complete tripartite graph $K_{l,m,n}$ equals $A(l,m,n)$, the count achieved by Harborth's six-ray (three-line) straight-line drawing; for balanced $K_{n,n,n}$, $A(n,n,n) = \frac{9}{16}n^4 + O(n^3)$. Using a complete $m = 7$ topological flag-algebra relaxation ($164{,}909$ canonical $7$-vertex reduced flags, reconstructed from scratch via the complete $683$-class $m = 6$ atlas and refined by exhaustively excluding $41$ spherically unrealizable $6$-vertex classes) together with exact integer sum-of-squares certificates over the common denominator $60{,}480 \times 10^{12}$, we prove three asymptotic lower bounds:
+\begin{enumerate}
+  \item[\textup{\textbf{(a)}}] \emph{Unconditional pure topological bound (no external crossing-number lower bounds):}
+  \[
+    \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
+    \ge \frac{744{,}111{,}616{,}240{,}139{,}909}{787{,}320{,}000{,}000{,}000{,}000} > 0.9451196670.
+  \]
+  \item[\textup{\textbf{(b)}}] \emph{Without Zarankiewicz's conjecture (via Balogh et al., 2026, $\crnum(K_{n,n}) \ge 0.96936\,Z(n,n) + o(n^4)$):}
+  \[
+    \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
+    \ge \frac{93{,}696{,}180{,}448{,}118{,}854{,}943}{98{,}415{,}000{,}000{,}000{,}000{,}000} > 0.9520518259.
+  \]
+  \item[\textup{\textbf{(c)}}] \emph{Modulo global Zarankiewicz for $K_{n,2n}$ (e.g., Schaefer--\v{S}tefankovi\v{c}, 2026):}
+  \[
+    \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
+    \ge \frac{756{,}590{,}780{,}652{,}748{,}747}{787{,}320{,}000{,}000{,}000{,}000} > 0.9609698479,
+  \]
+  reducing the remaining asymptotic gap to Harborth's conjecture to $3.903\%$.
+\end{enumerate}
+Second, to diagnose the remaining gap, we construct an explicit sequence of two-sided cylindrical good drawings of $K_{n,n}$ achieving limiting rotation-agreement and $K_{2,2}$-crossing densities $(s_A, s_B, s, \alpha) \to (\frac{3}{4}, \frac{1}{2}, \frac{5}{8}, \frac{1}{3})$, refuting the naive scalar bipartite trade-off $\alpha \ge s - \frac{1}{4}$ and capping any scalar reduction combining a limiting density bound $\alpha \ge f(s)$ with $\beta_0 \ge \frac{1}{2}(1-s)$ at $\frac{17}{18} \approx 0.9444 < 1$. The complete $683$-class $m = 6$ enumeration, all $41$ spherical exclusions, the $164{,}909$-class $m = 7$ enumeration, the exact integer flag-product tables, and both exact certificates are reproduced from scratch by a self-contained verification bundle.
+\end{abstract}
+
+%=============================================================================
+\section{Introduction}
+\label{sec:intro}
+%=============================================================================
+
+\subsection{Harborth's conjecture for $K_{n,n,n}$}
+The \emph{crossing number} $\crnum(G)$ of a simple graph $G$ is the minimum number of edge crossings over all drawings of $G$ in the plane (or equivalently on the sphere $S^2$). By standard local arc-exchange arguments, $\crnum(G)$ is attained by a \emph{good drawing} (also called a \emph{simple topological graph}), in which no two adjacent edges cross, every two independent edges cross at most once, and no three edges meet at a common interior point.
+
+For the complete bipartite graph $K_{m,n}$, Zarankiewicz's construction yields the upper bound $\crnum(K_{m,n}) \le Z(m,n) := z(m)z(n)$, where $z(k) := \lfloor k/2 \rfloor \lfloor (k-1)/2 \rfloor$. For the complete tripartite graph $K_{l,m,n}$, Harborth~\cite{Har71} constructed straight-line drawings placing the three vertex classes along three lines through the origin (six alternating rays, with each color class split nearly equally between opposite rays of its line), giving $\crnum(K_{l,m,n}) \le A(l,m,n)$ (also denoted $H(l,m,n)$). For balanced $K_{n,n,n}$, Harborth's bound has leading asymptotic behavior
+\[
+  A(n,n,n) = 3 z(n) z(2n) - 3 z(n)^2 + O(n^3) = \frac{9}{16} n^4 + O(n^3).
+\]
+Harborth's conjecture asserts that $\crnum(K_{l,m,n}) = A(l,m,n)$ for all positive integers $l,m,n$. In particular, it implies $\lim_{n\to\infty} \crnum(K_{n,n,n})/A(n,n,n) = 1$, where existence of the limit follows from monotonicity of $\crnum(K_{k,k,k})/k^4$ under uniform $k$-per-part induced subdrawing averaging.
+
+For general (topological, not necessarily rectilinear) drawings of $K_{n,n,n}$, Gethner, Hogben, Lidick\'y, Pfender, Ruiz, and Young~\cite{GHLPRY} established the lower bound $\liminf_{n\to\infty}\crnum(K_{n,n,n})/A(n,n,n) \ge 2/3 \approx 0.6667$ (and $0.973$ for \emph{rectilinear} drawings $\overline{\crnum}(K_{n,n,n})$ via rectilinear flag algebras; combining the counting framework of~\cite{GHLPRY} with the exact value $\crnum(K_{3,3,3}) = 15$ of Ouyang~\cite{Ouy25} yields $56/81 \approx 0.6914$ for topological drawings). For complete bipartite graphs, Balogh, Layman, Lidick\'y, Pfender, Salazar, Spiro, and Volec~\cite{BLS26} recently used topological flag algebras to prove $\crnum(K_{n,n}) \ge 0.96936\,Z(n,n) + o(n^4)$, while Schaefer and \v{S}tefankovi\v{c}~\cite{SS26} announced a proof of Zarankiewicz's conjecture $\crnum(K_{m,n}) = Z(m,n)$.
+
+\subsection{Main results}
+\begin{theorem}[Asymptotic $m = 7$ Topological Flag-Algebra Bounds for $K_{n,n,n}$]
+\label{thm:main-flag}
+For good drawings of $K_{n,n,n}$ as $n \to \infty$:
+\begin{enumerate}
+  \item[\textup{\textbf{(a)}}] \textup{\textbf{(Unconditional pure topological bound.)}} Using no external crossing-number lower bounds,
+  \[
+    \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
+    \ge \frac{744{,}111{,}616{,}240{,}139{,}909}{787{,}320{,}000{,}000{,}000{,}000} > 0.9451196670.
+  \]
+  \item[\textup{\textbf{(b)}}] \textup{\textbf{(Without Zarankiewicz, via Balogh et al.~\cite{BLS26}.)}} Assuming $\crnum(K_{n,n}) \ge 0.96936\,Z(n,n) + o(n^4)$,
+  \[
+    \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
+    \ge \frac{93{,}696{,}180{,}448{,}118{,}854{,}943}{98{,}415{,}000{,}000{,}000{,}000{,}000} > 0.9520518259.
+  \]
+  \item[\textup{\textbf{(c)}}] \textup{\textbf{(Modulo global $K_{n,2n}$ Zarankiewicz.)}} Assuming $\crnum(K_{n,2n}) \ge (1 - o(1)) Z(n,2n)$ (which follows from~\cite[Theorem~2]{SS26}),
+  \[
+    \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
+    \ge \frac{756{,}590{,}780{,}652{,}748{,}747}{787{,}320{,}000{,}000{,}000{,}000} > 0.9609698479.
+  \]
+\end{enumerate}
+In all three parts, the stated fractions are exact rational numbers verified from integer sum-of-squares certificates over common denominator $60{,}480 \times 10^{12}$, and the decimal lower bounds are strictly truncated (rounded down). Because the dual PSD entries are $O(10^2)$, the finite-$n$ error term $-O(1/n)$ has a large constant and the bounds are strictly asymptotic.
+\end{theorem}
+
+To understand the structural barrier between $0.961$ and $1$, consider a good drawing $D$ of $K_{n,n}$ with parts $A, B$. Let $\alpha(D) := \E[\crnum_D(K_{2,2})]$ be the crossing density of induced $K_{2,2}$ subdrawings (normalized so Zarankiewicz gives $\liminf \alpha \ge 1/4$), let $s_B(D)$ be the probability that two uniformly random distinct vertices $b_1, b_2 \in B$ induce the same cyclic rotation on a uniformly random triple $(a_1, a_2, a_3) \in \binom{A}{3}$, define $s_A(D)$ symmetrically, and put $s(D) := \frac{1}{2}(s_A(D) + s_B(D))$. Because choosing two distinct vertices from $n$ introduces an $-O(1/n)$ sampling correction, $s(D) \in [\frac{1}{2} - O(1/n), 1]$, and every limiting feasible density pair $(s, \alpha)$ satisfies $s \in [\frac{1}{2}, 1]$. In a balanced tripartite drawing of $K_{n,n,n}$ with $K_{2,2}$-crossing density $\alpha_0$ and $K_{2,1,1}$-crossing density $\beta_0$, Harborth's limit corresponds to $\alpha_0 + 2\beta_0 = \frac{3}{4}$ (since $A(n,n,n)/n^4 \to \frac{9}{16} = \frac{3}{4} \cdot \frac{3}{4}$). By standard $K_{3,2}$ rotation-agreement counting, $\beta_0 \ge \frac{1}{2}(1-s) - O(1/n)$ whenever $s$ is the average pairwise rotation-agreement density across the three bipartite pairs. Thus proving $\alpha_0 + 2\beta_0 \ge \frac{3}{4} - o(1)$ from a limiting scalar bipartite lower bound $\alpha \ge f(s)$ combined with $\beta_0 \ge \frac{1}{2}(1-s) - o(1)$ would require $f(s) \ge s - \frac{1}{4}$ for all $s \in [\frac{1}{2}, 1]$.
+
+\begin{theorem}[Two-Sided Cylindrical Bipartite $(\alpha, s)$ Obstruction]
+\label{thm:cylinder}
+There exist sequences of good drawings $D_n$ of $K_{n,n}$ (as $n \to \infty$, with generic angles avoiding antipodal coincidences) achieving limiting densities:
+\begin{enumerate}
+  \item[\textup{(1)}] $(s_A, s_B, s, \alpha) \to (1, 1, 1, \frac{2}{3})$ (one-sided shortest-geodesic cylindrical drawings);
+  \item[\textup{(2)}] $(s_A, s_B, s, \alpha) \to (\frac{3}{4}, \frac{1}{2}, \frac{5}{8}, \frac{1}{3})$ (two-sided cylindrical drawings), whose chord slope from the Zarankiewicz point $(\frac{1}{2}, \frac{1}{4})$ is $\frac{1/3 - 1/4}{5/8 - 1/2} = \frac{2}{3} < 1$.
+\end{enumerate}
+Consequently, the inequality $\alpha(K_{n,n}) \ge s - \frac{1}{4}$ fails asymptotically (at both $s = \frac{5}{8}$ and $s = 1$). Moreover, for any scalar lower bound $\alpha \ge f(s)$ holding on all limiting feasible bipartite density pairs $(s, \alpha)$ (or any continuous function $f$ satisfying $\alpha(D) \ge f(s(D)) - o(1)$ on good drawings of $K_{n,n}$), combining $\alpha \ge f(s)$ with $\beta_0 \ge \frac{1}{2}(1-s)$ cannot force $\liminf \crnum(K_{n,n,n})/A(n,n,n)$ above
+\[
+  \frac{4}{3}\!\left(f\!\left(\frac{5}{8}\right) + \frac{3}{8}\right)
+  \le \frac{4}{3}\!\left(\frac{1}{3} + \frac{3}{8}\right) = \frac{17}{18} \approx 0.9444 < 1.
+\]
+\end{theorem}
+
+Note that Theorem~\ref{thm:main-flag}(a) already surpasses this scalar two-inequality ceiling $17/18 \approx 0.94444$ purely unconditionally ($> 0.945119$), demonstrating that genuinely $3$-colored and higher-order $m = 7$ flag interactions are doing essential work.
+
+%=============================================================================
+\section{Reduced Topological Flags and the $m = 7$ Relaxation}
+\label{sec:flags}
+%=============================================================================
+
+\subsection{Reduced $m$-vertex topological flags}
+Given a good drawing $D$ of $K_{n,n,n}$ with vertex color classes $V_0, V_1, V_2$ ($|V_i| = n$), an induced $m$-vertex subdrawing $F = D[U]$ ($|U| = m$) determines a \emph{reduced topological flag} recording:
+\begin{itemize}
+  \item the color assignment $c : U \to \{0,1,2\}$ (with sorted color-class partition $(p_0, p_1, p_2)$, $p_0 \ge p_1 \ge p_2$, $p_0 + p_1 + p_2 = m$);
+  \item the cyclic rotation system $\{\pi_v\}_{v \in U}$, where $\pi_v$ gives the cyclic order of edges incident to $v$ in the induced complete tripartite graph on $U$;
+  \item the $K_{2,2}$ crossing bitmask $\chi_4 : \binom{U}{4}_{2,2} \to \{0,1\}$, which records for each induced $K_{2,2}$ on $\{a_1, a_2, b_1, b_2\} \subset U$ ($c(a_1) = c(a_2) \ne c(b_1) = c(b_2)$) whether it has a crossing ($1$) or is plane ($0$).
+\end{itemize}
+Two reduced flags are isomorphic if they agree up to a vertex relabeling, a permutation of the three colors $\{0,1,2\}$, and global spherical reflection (reversing all cyclic rotations simultaneously).
+
+Every good drawing $F$ of a tripartite subdrawing satisfies three exact topological constraints:
+\begin{enumerate}
+  \item \emph{Local $K_{2,2}$ crossing rule:} every induced $K_{2,2}$ on $\{a_1, a_2, b_1, b_2\}$ has degree $2$ at each vertex (so its induced cyclic rotation system is trivial and does not determine $\chi_4$); in any good drawing, at most one of its two independent edge pairs $\{a_1 b_1, a_2 b_2\}$ and $\{a_1 b_2, a_2 b_1\}$ crosses, so their crossing-indicator sum equals $\chi_4 \in \{0, 1\}$.
+  \item \emph{Induced $K_{2,1,1}$ crossing-parity rule:} for every $4$-tuple $\{a_1, a_2, b, c\}$ with $c(a_1) = c(a_2)$ and $c(b), c(c)$ pairwise distinct, the induced graph is $K_4 - e$, which has two independent edge pairs $\{a_1 b, a_2 c\}$ and $\{a_1 c, a_2 b\}$. In a good drawing of $K_4 - e$, at most one of these two pairs crosses, and the crossing indicator $c_{2,1,1} \in \{0, 1\}$ is determined by the cyclic rotations at $b$ and $c$ ($c_{2,1,1} = 1$ iff the cyclic order of $(a_1, a_2, c)$ at $b$ agrees with that of $(a_1, a_2, b)$ at $c$); which of the two pairs crosses is not fixed by the rotations alone.
+  \item \emph{Full $m$-vertex Hanani--Tutte parity system:} there exists a binary crossing assignment on all independent edge pairs consistent with the $K_{2,2}$ sum $\chi_4$ and the $K_{2,1,1}$ sum $c_{2,1,1}$ that satisfies the full $\mathbb{F}_2$ Hanani--Tutte / Tutte--Wu cycle-intersection parity equations $R(z, z') \equiv 0 \pmod 2$ for every pair of basis cycles $z, z'$~\cite{Tut70}.
+\end{enumerate}
+
+\subsection{Complete $m = 6$ enumeration and spherical exclusion of $41$ classes}
+At $m = 6$, the standalone pure-Python enumerator \path{verifiers/enum_m6.py} exhaustively enumerates all cyclic rotation systems (modulo color-preserving vertex permutations and global reflection on a highest-degree vertex) and all $\chi_4$ bitmasks across all seven tripartite partitions of $6$ vertices, solving the exact $\mathbb{F}_2$ Hanani--Tutte system to certify from first principles that there are precisely $683$ canonical admissible $6$-vertex reduced flags, matching \path{certificates/atlas6.json} $1$-to-$1$ (counts: $1, 1, 13, 13, 18, 311, 326$ for $(6,0,0), (5,1,0), (4,2,0), (4,1,1), (3,3,0), (3,2,1), (2,2,2)$).
+
+To tighten the $m = 7$ relaxation while preserving $100\%$ soundness of all lower bounds, we exhaustively test spherical realizability of candidate $m = 6$ classes via Heffter--Edmonds planarization search (\path{verifiers/verify_planarizations.py}):
+\begin{itemize}
+  \item For a reduced $m = 6$ flag with total crossing count $X = c_{2,2} + c_{2,1,1}$, each crossing $K_{2,2}$ and each crossing $K_{2,1,1}$ branches exhaustively over \emph{both} of its independent edge pairs, giving all $2^X$ candidate crossing-pair assignments.
+  \item For each assignment, we enumerate \emph{all} linear orderings of crossings along each multi-crossed edge and \emph{all} $2^X$ orientations of the degree-$4$ crossing vertices in the planarized graph $G^\times$, testing Euler's formula $V^\times - E^\times + F^\times = 2 C_{\mathrm{comp}}$ on the resulting rotation system (with zero Hanani--Tutte shortcut and zero search-budget cutoff).
+\end{itemize}
+\begin{proposition}[Complete $m = 6$ Atlas and Spherical Exclusion]
+\label{prop:excl41}
+Every good drawing of $K_{n,n,n}$ ($n \ge 6$) induces only $6$-vertex reduced flags among the $683$ classes exhaustively certified by \textup{\texttt{verifiers/enum\_m6.py}} in \textup{\texttt{certificates/atlas6.json}}. Moreover, as certified by \textup{\texttt{verifiers/verify\_planarizations.py}}, all $41$ classes listed in \textup{\texttt{certificates/excluded6.json}} admit no good drawing on $S^2$, leaving $642$ retained $6$-vertex classes.
+\end{proposition}
+
+\subsection{Complete $m = 7$ relaxation ($N_7 = 164{,}909$)}
+Starting from the $642$ retained $m = 6$ classes, the standalone C99 enumerator \texttt{verifiers/enum\_m7.c} extends every valid $6$-vertex flag by a seventh vertex across all eight tripartite color partitions, filtering to those reduced $7$-vertex flags for which: (i) all seven $6$-vertex induced subflags lie in the $642$ retained $m = 6$ classes, and (ii) the full $7$-vertex Hanani--Tutte parity system is feasible.
+
+\begin{proposition}[Complete $m = 7$ Atlas; certified in \textup{\texttt{enum\_m7.c}}]
+\label{prop:atlas7}
+Every good drawing of $K_{n,n,n}$ ($n \ge 7$) induces only $7$-vertex reduced flags belonging to the $N_7 = 164{,}909$ canonical classes listed in \textup{\texttt{certificates/atlas7.jsonl.gz}}, partitioned across the eight vertex-color shapes as in Table~\ref{tab:atlas7}.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Partition & $(7,0,0)$ & $(6,1,0)$ & $(5,2,0)$ & $(5,1,1)$ & $(4,3,0)$ & $(4,2,1)$ & $(3,3,1)$ & $(3,2,2)$ & Total \\
+\midrule
+Canonical flags & $1$ & $1$ & $40$ & $45$ & $846$ & $9{,}426$ & $27{,}481$ & $127{,}069$ & $\mathbf{164{,}909}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact canonical orbit counts of the complete $m = 7$ relaxation across all eight tripartite color partitions.}
+\label{tab:atlas7}
+\end{table}
+
+\begin{remark}[Soundness of over-relaxation]
+The $164{,}909$-class atlas is a \emph{superset} of the spherically realizable $m = 7$ flags (some classes in the atlas are unrealizable on $S^2$; in particular, a single impossible $5$-vertex $(2,2,1)$ subflag rules out $51$ further $m = 6$ classes, though those classes carry negligible primal weight $\le 1.1 \times 10^{-6}$ in our optimal solutions). Because any valid dual lower bound over a superset of realizable flags remains valid over all realizable flags, retaining conservatively unexcluded classes preserves $100\%$ soundness of Theorem~\ref{thm:main-flag}.
+\end{remark}
+
+%=============================================================================
+\section{Exact Integer Flag-Algebra Hierarchy and Proof of Theorem~\ref{thm:main-flag}}
+\label{sec:flag-proof}
+%=============================================================================
+
+\subsection{Normalization and exact common denominator 60,480}
+In a good drawing $D$ of $K_{n,n,n}$, sample $7$ distinct vertices uniformly at random from the $3n$ vertices of $K_{n,n,n}$, yielding a probability distribution $x \in \Delta^{N_7 - 1}$ over the $164{,}909$ flags in Table~\ref{tab:atlas7}. For each of the eight color partitions $p \in \{0,\dots,7\}$, the total probability mass on flags of partition $p$ equals its exact multinomial limit $w_p + O(1/n)$, where
+\[
+  w_p = \frac{\text{orbit\_size}(p)}{3^7} \cdot \binom{7}{p_0, p_1, p_2}, \qquad \sum_{p=0}^{7} w_p = 1.
+\]
+Specifically, for a flag $F \in \mathcal{F}_7$, let $c_{2,2}(F)$ be the number of crossing $K_{2,2}$ subdrawings and $c_{2,1,1}(F)$ the number of crossing $K_{2,1,1}$ subdrawings inside $F$. Since each crossing in $D$ involves $4$ vertices and is captured by $\binom{3n-4}{3} / \binom{3n}{7} = \frac{7 \cdot 6 \cdot 5 \cdot 4}{(3n)^4}(1 + O(1/n)) = \frac{840}{81 n^4}(1 + O(1/n))$ of the $7$-vertex samples, while $A(n,n,n) = \frac{9}{16}n^4 + O(n^3)$, the normalized crossing density satisfies
+\[
+  \frac{\crnum(D)}{A(n,n,n)}
+  = \E_{F \sim x}\!\left[\frac{6}{35}\big(c_{2,2}(F) + c_{2,1,1}(F)\big)\right] + O\!\left(\frac{1}{n}\right).
+\]
+Clearing all denominators to the single integer common denominator $D_{\mathrm{common}} = 60{,}480 = 7! \cdot 12$:
+\begin{enumerate}
+  \item \textbf{Objective:} $\frac{6}{35}(c_{2,2}(F) + c_{2,1,1}(F)) = \frac{1{,}728 \cdot 6}{60{,}480}(c_{2,2}(F) + c_{2,1,1}(F))$.
+  \item \textbf{Lifted $m = 6$ $(s=4, l=5)$ PSD blocks:} There are $6$ distinct $4$-vertex types ($k = 13, 29, 64, 64, 57, 57$) whose flag-product matrices on the $683$ flags of \texttt{atlas6.json} have exact integer counts over denominator $8{,}640$ (reconstructed with zero floating-point arithmetic in \texttt{verifiers/products6.py}). Averaging over the $7$ single-vertex deletions of each $m = 7$ flag yields exact denominator $7 \times 8{,}640 = 60{,}480$.
+  \item \textbf{All $4$ genuine $m = 7$ Tier-2 $(s \in \{1,3\})$ PSD blocks (\texttt{build\_m7\_tier2\_blocks.c}):}
+  \begin{itemize}
+    \item Block~0 ($s = 1, l = 4$, type $(1,0,0)$): $k = 17$, denominator $280$ (multiplier $216$);
+    \item Block~1 ($s = 3, l = 5$, type $(3,0,0)$): $k = 73$, denominator $2{,}520$ (multiplier $24$);
+    \item Block~2 ($s = 3, l = 5$, type $(2,1,0)$): $k = 207$, denominator $420$ (multiplier $144$);
+    \item Block~3 ($s = 3, l = 5$, type $(1,1,1)$): $k = 342$, denominator $1{,}260$ (multiplier $48$).
+  \end{itemize}
+  \item \textbf{All $23$ genuine $m = 7$ Tier-3 $(s = 5, l = 6)$ PSD blocks (\texttt{build\_m7\_tier3\_blocks.c}):} Every $5$-vertex type has $k = n_f \in [49, 508]$ ($\sum n_f = 8{,}372$) and exact denominator $30{,}240$ (multiplier $2$).
+\end{enumerate}
+
+\subsection{Global merged bipartite Zarankiewicz cut and Balogh et al. transfer}
+In Theorem~\ref{thm:main-flag}(b)--(c), we use a single global linear inequality (\texttt{G1}, index~$1$ in \texttt{build\_m7\_tier1.c}) encoding the crossing density of the three bipartite subdrawings $K_{V_i, V \setminus V_i} \cong K_{n,2n}$ ($i \in \{0,1,2\}$). For a $7$-vertex flag $F$ with color counts $(t_0, t_1, t_2)$, define the exact integer column
+\[
+  g_1(F) := 6\big(4(2\,c_{2,2}(F) + c_{2,1,1}(F)) - L(t_0, t_1, t_2)\big),
+  \qquad L(t_0, t_1, t_2) := \sum_{i=0}^{2} \binom{t_i}{2}\binom{7 - t_i}{2}.
+\]
+Under uniform random $7$-vertex sampling from $K_{n,n,n}$, each $K_{2,2}$ crossing belongs to two of the three $K_{n,2n}$ subdrawings and each $K_{2,1,1}$ crossing belongs to one, while $\E[L(t_0, t_1, t_2)] = \frac{280}{9} + O(1/n)$ (so $6\,\E[L] = \frac{560}{3} + O(1/n)$). Because $Z(n, 2n) = \frac{1}{4}\binom{n}{2}\binom{2n}{2} + O(n^3)$, any asymptotic bipartite lower bound $\crnum(K_{n,2n}) \ge \gamma\, Z(n,2n) + o(n^4)$ ($\gamma \in (0, 1]$) implies
+\[
+  \E_{F \sim x}[g_1(F)] \ge -\frac{560}{3}(1 - \gamma) - o(1).
+\]
+Specifically:
+\begin{itemize}
+  \item Under global $K_{n,2n}$ Zarankiewicz ($\gamma = 1$, e.g., \cite[Theorem~2]{SS26}), $\E[g_1(F)] \ge -o(1)$.
+  \item Without Zarankiewicz, uniformly sampling $n$ vertices from the $2n$-vertex side of $K_{n,2n}$ transfers the unconditional theorem of Balogh et al.~\cite{BLS26}, $\crnum(K_{n,n}) \ge 0.96936\,Z(n,n) + o(n^4)$, directly to $\crnum(K_{n,2n}) \ge 0.96936\,Z(n,2n) + o(n^4)$, giving $\gamma = \frac{96{,}936}{100{,}000}$ and $\E[g_1(F)] \ge -\frac{560}{3}\cdot\frac{3{,}064}{100{,}000} - o(1)$.
+\end{itemize}
+
+\subsection{Exact integer sum-of-squares certification}
+\begin{proof}[Proof of Theorem~\ref{thm:main-flag}]
+Each dual certificate (\texttt{pure7.json} for Part~(a) and \texttt{merged7.json} for Parts~(b)--(c), in \texttt{certificates/}) supplies exact integers at scale $S_2 = 10^{12}$ (denominator $D_{\mathrm{tot}} = 60{,}480 \times 10^{12}$):
+\begin{itemize}
+  \item Partition multipliers $Y_{\mathrm{int}} \in \Z^8$ (with $\sum_{p=0}^7 w_p Y_{\mathrm{int}}[p]$ capturing the dual offset);
+  \item Non-negative Zarankiewicz multipliers $M_{\mathrm{int}} \in \Z_{\ge 0}^{22}$ (identically $0$ in \texttt{pure7.json}; only $M_{\mathrm{int}}[1] = 1{,}559{,}240{,}136$, i.e., $\frac{194{,}905{,}017}{125{,}000{,}000{,}000} \times 10^{12}$, is active in \texttt{merged7.json});
+  \item Exact integer Cholesky-like factors $R_{\mathrm{int}}$ for all $6$ lifted $m = 6$ blocks and all $4$ Tier-2 blocks, defining $Z_{\mathrm{int}} := R_{\mathrm{int}}^T R_{\mathrm{int}}$, which is \emph{provably positive semidefinite over $\Q$} by the algebraic identity $v^T R_{\mathrm{int}}^T R_{\mathrm{int}} v = \|R_{\mathrm{int}} v\|_2^2 \ge 0$;
+  \item Exact positive integer weights $W_j \in \Z_{>0}$ and integer vectors $v_j \in \Z^{n_f}$ for the active Tier-3 blocks, defining $Z_{\mathrm{int}} := \sum_j W_j v_j v_j^T \succeq 0$ over $\Q$.
+\end{itemize}
+By Razborov's flag-algebra Cauchy--Schwarz inequality~\cite{Raz07}, for every good drawing $D$ of $K_{n,n,n}$ with flag distribution $x \in \Delta^{N_7 - 1}$, every PSD matrix $Z_{\mathrm{int}} \succeq 0$ satisfies $\langle Z_{\mathrm{int}}, M(x) \rangle \ge -O(1/n)$. Evaluating the exact integer slack
+\[
+  s(F) := 10{,}368\,S_2\,(c_{2,2}(F) + c_{2,1,1}(F))
+          + D_{\mathrm{common}}\,Y_{\mathrm{int}}[p(F)]
+          - D_{\mathrm{common}}\,M_{\mathrm{int}}[1]\,g_1(F)
+          - \mathrm{PSD}_{\mathrm{int}}(F)
+\]
+across \emph{all} $N_7 = 164{,}909$ flags in exact integer arithmetic (with zero floating-point decisions) and letting $s_{\min}(p) := \min_{F : p(F) = p} s(F)$ gives the rigorous lower bound
+\begin{align*}
+  \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
+  \ge \frac{1}{D_{\mathrm{tot}}}\!\Bigg(
+        &\sum_{p=0}^{7} w_p \big(\min(0, s_{\min}(p)) - D_{\mathrm{common}}\,Y_{\mathrm{int}}[p]\big) \\
+        &- D_{\mathrm{common}}\,M_{\mathrm{int}}[1]\cdot \frac{560}{3}(1 - \gamma)
+      \Bigg)
+\end{align*}
+(and similarly without clipping $\min(0, s_{\min}(p))$, which preserves validity by $\sum_{F:p(F)=p} x_F = w_p + O(1/n)$). Executing \texttt{verifiers/verify7.py} over all $164{,}909$ flags yields the exact rational fractions stated in Table~\ref{tab:bounds} and Theorem~\ref{thm:main-flag}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Part & File & External Input & Exact Rational Bound (Clipped) & Lower Bound \\
+\midrule
+(a) & \texttt{pure7.json} & None & $\dfrac{744{,}111{,}616{,}240{,}139{,}909}{787{,}320{,}000{,}000{,}000{,}000}$ & $> 0.9451196670$ \\[8pt]
+(b) & \texttt{merged7.json} & Balogh~\cite{BLS26} & $\dfrac{93{,}696{,}180{,}448{,}118{,}854{,}943}{98{,}415{,}000{,}000{,}000{,}000{,}000}$ & $> 0.9520518259$ \\[8pt]
+(c) & \texttt{merged7.json} & $K_{n,2n}$ Zar.~\cite{SS26} & $\dfrac{756{,}590{,}780{,}652{,}748{,}747}{787{,}320{,}000{,}000{,}000{,}000}$ & $> 0.9609698479$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact certified rational asymptotic lower bounds on $\liminf_{n\to\infty}\crnum(K_{n,n,n})/A(n,n,n)$ (all verified identically in both C \texttt{\_\_int128} and $100\%$ pure-Python arbitrary-precision \texttt{int} modes).}
+\label{tab:bounds}
+\end{table}
+
+%=============================================================================
+\section{Proof of the Two-Sided Cylindrical Obstruction (Theorem~\ref{thm:cylinder})}
+\label{sec:cylinder}
+%=============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:cylinder}]
+Part~(1) is the standard one-sided shortest-geodesic cylindrical drawing of $K_{n,n}$ (Richter--Thomassen~\cite{RT97}): place $A$ on $r = 1$ and $B$ on $r = 2$ at uniform generic angles, joining each $(a, b)$ by the radial-angular geodesic $(r(t), \theta(t)) = (1 + t, \theta_a + t\,\Delta\theta)$ with $\Delta\theta \in (-\pi, \pi)$. Every $b \in B$ sees the identical counterclockwise cyclic order of $A$ ($s_B = 1$) and every $a \in A$ sees the identical clockwise order of $B$ ($s_A = 1$), while the $K_{2,2}$ crossing density tends to $\frac{2}{3}$.
+
+For Part~(2), place the $n$ vertices of $A$ at uniform generic angles $\theta_a \in S^1$ on the equator $r = 1$, and split $B = B_{\mathrm{in}} \sqcup B_{\mathrm{out}}$ equally ($\lfloor n/2 \rfloor$ and $\lceil n/2 \rceil$ vertices) at uniform generic angles on the concentric circles $r = \frac{1}{2}$ and $r = 2$, avoiding antipodal coincidences and triple crossings. Draw each edge $(a, b)$ as the radial-angular geodesic
+\[
+  (r(t), \theta(t)) = \big((1 - t) + t\,r(b),\ \theta_a + t\,\Delta\theta\big), \qquad t \in [0, 1],
+\]
+where $\Delta\theta \in (-\pi, \pi)$ is the unique shorter angular displacement from $\theta_a$ to $\theta_b$.
+\begin{itemize}
+  \item \emph{Good drawing:} Edges incident to $B_{\mathrm{in}}$ remain in the inner annulus $r \in [\frac{1}{2}, 1]$, whereas edges incident to $B_{\mathrm{out}}$ remain in the outer annulus $r \in [1, 2]$; thus edges from opposite sides are interior-disjoint. Within a single annulus, $r(t)$ is strictly monotone in $t$, so two edges meet at a unique candidate parameter $t^* \in (0, 1)$ where $\theta_1(t^*) \equiv \theta_2(t^*) \pmod{2\pi}$. Because $|\Delta\theta_1 - \Delta\theta_2| < 2\pi$, adjacent edges share an endpoint at $t = 0$ or $t = 1$ and cannot cross at any interior $t \in (0,1)$, and independent edges cross at most once.
+  \item \emph{Crossing density $\alpha \to \frac{1}{3}$:} For a uniformly random $K_{2,2}$ on $\{a_1, a_2\} \subset A$ and $\{b_1, b_2\} \subset B$, opposite-side pairs ($b_1, b_2$ on different circles, probability $\frac{1}{2} + O(1/n)$) contribute $0$ crossings, while same-side pairs (probability $\frac{1}{2} + O(1/n)$) lie inside a single one-sided shortest-geodesic cylinder with asymptotic crossing probability $\frac{2}{3}$. Hence $\alpha(D_n) \to \frac{1}{2}\cdot\frac{2}{3} = \frac{1}{3}$.
+  \item \emph{Rotation-agreement densities $s_B \to \frac{1}{2}$, $s_A \to \frac{3}{4}$, $s \to \frac{5}{8}$:} Around any triple $(a_1, a_2, a_3) \in \binom{A}{3}$ on $S^1$, every $b \in B_{\mathrm{in}}$ induces the counterclockwise cyclic order of $(a_1, a_2, a_3)$ while every $b \in B_{\mathrm{out}}$ induces the clockwise order; thus two random vertices of $B$ agree iff they lie on the same circle, giving $s_B(D_n) \to (\frac{1}{2})^2 + (\frac{1}{2})^2 = \frac{1}{2}$. Conversely, fix a random triple $(b_1, b_2, b_3) \in \binom{B}{3}$:
+  \begin{enumerate}
+    \item If all three lie on the same circle (probability $\frac{1}{4} + O(1/n)$), every $a \in A$ sees the same cyclic order of $(b_1, b_2, b_3)$, giving agreement probability $1$.
+    \item If two lie on one circle at shorter angular separation $u \in (0, \pi)$ and the third lies on the opposite circle (probability $\frac{3}{4} + O(1/n)$), then as $\theta_a$ moves around $S^1$, the cyclic order of the two same-side rays $(a, b_1), (a, b_2)$ relative to the opposite-side ray $(a, b_3)$ reverses precisely when $\theta_a$ crosses the two antipodal points $\theta_{b_1} + \pi$ and $\theta_{b_2} + \pi$. These two antipodal points partition $S^1$ into complementary arcs of normalized lengths $x := \frac{u}{2\pi} \sim \mathrm{Unif}(0, \frac{1}{2})$ and $1 - x$. Two independent uniform vertices $a_1, a_2 \in A$ fall in the same arc with probability
+    \[
+      2\int_{0}^{1/2} \big(x^2 + (1 - x)^2\big)\,dx = \frac{2}{3}.
+    \]
+  \end{enumerate}
+  Therefore $s_A(D_n) \to \frac{1}{4}\cdot 1 + \frac{3}{4}\cdot\frac{2}{3} = \frac{3}{4}$, and $s(D_n) = \frac{1}{2}(s_A + s_B) \to \frac{5}{8}$.
+\end{itemize}
+Finally, any scalar bipartite lower bound $\alpha \ge f(s)$ holding on all limiting feasible bipartite density pairs $(s, \alpha)$ (or any continuous function $f$ satisfying $\alpha(D) \ge f(s(D)) - o(1)$ on good drawings of $K_{n,n}$) must satisfy $f(\frac{5}{8}) \le \frac{1}{3}$, so combining it with $\beta_0 \ge \frac{1}{2}(1-s) - o(1)$ cannot force $\liminf \frac{4}{3}(\alpha_0 + 2\beta_0)$ above $\frac{4}{3}(\frac{1}{3} + \frac{3}{8}) = \frac{17}{18} \approx 0.9444 < 1$.
+\end{proof}
+
+%=============================================================================
+\section{Self-Contained Verification Bundle and Disclosure}
+\label{sec:verification}
+%=============================================================================
+
+\subsection{Reproducing all computations from scratch}
+Every finite computation in this paper is archived as a self-contained repository ($3.7\text{ MB}$ total, zero external binary downloads) organized into \texttt{paper/}, \texttt{verifiers/}, and \texttt{certificates/}, together with a root master runner \texttt{run\_all\_knnn\_flag.py}, \texttt{README.md}, and \texttt{SHA256SUMS}. Executing
+\begin{verbatim}
+    python3 -O run_all_knnn_flag.py
+\end{verbatim}
+(add \texttt{--pure-python} to force $100\%$ pure-Python arbitrary-precision \texttt{int} accumulation in \texttt{verify7.py} with zero third-party packages, or \texttt{--build-dir DIR} to place temporary build files outside the repository tree) performs all six verification stages end-to-end:
+\begin{enumerate}
+  \item Checks all \texttt{SHA256SUMS} cryptographic digests.
+  \item Runs \path{verifiers/enum_m6.py} under \texttt{python3 -B -O -W error}, exhaustively enumerating all $683$ canonical admissible $m = 6$ flags from first principles across all seven tripartite partitions and certifying a $100\%$ $1$-to-$1$ match against \path{certificates/atlas6.json}.
+  \item Runs \path{verifiers/verify_planarizations.py} under \texttt{python3 -B -O -W error}, certifying all $41$ excluded $m = 6$ classes in \path{certificates/excluded6.json} (plus $2$ positive controls).
+  \item Compiles the four portable C99 builders (\path{enum_m7.c}, \path{build_m7_tier1.c}, \path{build_m7_tier2_blocks.c}, \path{build_m7_tier3_blocks.c}), enumerates all $164{,}909$ $m = 7$ flags from \path{certificates/atlas6.json}, and checks a $100\%$ $1$-to-$1$ match against \path{certificates/atlas7.jsonl.gz}.
+  \item Rebuilds the exact integer Tier-1, Tier-2, and Tier-3 product tables into the build directory and reconstructs all $6$ lifted $m = 6$ integer tables from scratch in pure Python \texttt{int} via \path{verifiers/products6.py}.
+  \item Runs \path{verifiers/verify7.py} under \texttt{python3 -B -O -W error} on \path{certificates/pure7.json} and \path{certificates/merged7.json}, checks exact rational agreement with \path{certificates/expected.json}, and cleans the build directory afterward.
+\end{enumerate}
+
+\subsection{AI-assisted research and refereeing disclosure}
+The $m = 7$ cutting-plane SDP optimization, exact integer certificate extraction, cylindrical obstruction analysis, verification software, and manuscript were developed with substantial assistance from automated AI mathematical reasoning systems. Every computational step is self-contained and directly auditable by running \texttt{python3 -O run\_all\_knnn\_flag.py}. However, \textbf{this manuscript and its verification bundle have not yet been refereed by a human mathematician}. Independent human inspection of both the paper and the verification suite is strongly encouraged.
+
+%=============================================================================
+\begin{thebibliography}{9}
+
+\bibitem{BLS26}
+J.~Balogh, N.~Layman, B.~Lidick\'y, F.~Pfender, G.~Salazar, S.~Spiro, and J.~Volec,
+\emph{Crossing numbers of complete bipartite graphs},
+preprint, \texttt{arXiv:2610.25204} (2026).
+
+\bibitem{GHLPRY}
+E.~Gethner, L.~Hogben, B.~Lidick\'y, F.~Pfender, A.~Ruiz, and M.~Young,
+\emph{On crossing numbers of complete tripartite and balanced complete multipartite graphs},
+J. Graph Theory \textbf{84} (2017), 552--565.
+
+\bibitem{Har71}
+H.~Harborth,
+\emph{Parity of numbers of crossings for complete $n$-partite graphs},
+Math. Slovaca \textbf{26} (1976), 77--95; and
+\emph{\"Uber die Kreuzungszahl vollst\"andiger, $n$-geteilter Graphen},
+Abh. Braunschw. Wiss. Ges. \textbf{22} (1971), 13--18.
+
+\bibitem{Ouy25}
+Z.~Ouyang,
+\emph{The Crossing Numbers of $K_{3,3,n}$ and $K_{3,3} \square T$},
+Bull. Malays. Math. Sci. Soc. \textbf{48}(3) (2025).
+
+\bibitem{Raz07}
+A.~A. Razborov,
+\emph{Flag algebras},
+J. Symbolic Logic \textbf{72} (2007), 1239--1282.
+
+\bibitem{RT97}
+R.~B. Richter and C.~Thomassen,
+\emph{Relations between crossing numbers of complete and complete bipartite graphs},
+Amer. Math. Monthly \textbf{104} (1997), 131--137.
+
+\bibitem{SS26}
+M.~Schaefer and D.~\v{S}tefankovi\v{c},
+\emph{Crossing Numbers of Complete Graphs: the independent odd crossing number},
+preprint, \texttt{arXiv:2611.21516} (November 2026).
+
+\bibitem{Tut70}
+W.~T. Tutte,
+\emph{Toward a theory of crossing numbers},
+J. Combin. Theory \textbf{8} (1970), 45--53.
+
+\end{thebibliography}
+
+\end{document}
