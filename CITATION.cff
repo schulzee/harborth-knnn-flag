@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-title: "96.1% of Harborth's Conjecture for K_{n,n,n} via m=7 Topological Flag Algebras"
+title: "Asymptotic Lower Bounds for Harborth's Conjecture on K_{n,n,n} via m=7 Tripartite and m=8 Bipartite Topological Flag Algebras"
 message: "If you use this paper, verification suite, or exact rational flag-algebra certificates, please cite it using these metadata."
 type: software
 authors:
   - family-names: Schulze
     given-names: Thomas
 repository-code: "https://github.com/schulzee/harborth-knnn-flag"
-version: "1.0.1"
+version: "2.0.0"
 date-released: "2026-12-03"
 keywords:
   - crossing number

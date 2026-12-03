@@ -1,5 +1,5 @@
 {
-  "release_date": "2026-12-02",
+  "release_date": "2026-12-03",
   "atlas6_count": 683,
   "excluded6_count": 41,
   "atlas7_count": 164909,
@@ -33,6 +33,29 @@
       "balogh_096936_clipped_dec10": "0.9520518259",
       "balogh_096936_unclipped_exact": "93696180498198094943/98415000000000000000",
       "balogh_096936_unclipped_dec10": "0.9520518264"
+    }
+  },
+  "m8_bipartite_count": 357491,
+  "m8_bipartite_partition_counts": [1, 1, 211, 62266, 295012],
+  "m8_bipartite_certificates": {
+    "bip_m8_pure_cert.json.gz": {
+      "slope": "0",
+      "gamma8_clipped_exact": "22980205177390852913/24000000000000000000",
+      "gamma8_clipped_dec10": "0.9575085490",
+      "knnn_pure_composition_exact": "233391754239110487807911172051989/246037500000000000000000000000000",
+      "knnn_pure_composition_dec10": "0.9486023644"
+    },
+    "bip_m8_c08_cert.json.gz": {
+      "slope": "4/5",
+      "gamma8_clipped_exact": "24319802986596587733/25600000000000000000",
+      "gamma8_clipped_dec10": "0.9499923041"
+    },
+    "bip_m8_c12_cert.json.gz": {
+      "slope": "6/5",
+      "gamma8_clipped_exact": "60195481398608268263/64000000000000000000",
+      "gamma8_clipped_dec10": "0.9405543968",
+      "zar_at_5pct_exact": "64035481398608268263/64000000000000000000",
+      "zar_at_5pct_dec10": "1.0005543968"
     }
   }
 }

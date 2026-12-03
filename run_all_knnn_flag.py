@@ -181,16 +181,19 @@ def has_numpy():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="End-to-end verification for Harborth K_{n,n,n} m=7 flag algebras.")
+    ap = argparse.ArgumentParser(description="End-to-end verification for Harborth K_{n,n,n} m=7 & m=8 flag algebras.")
     ap.add_argument("--pure-python", action="store_true", help="Force 100% pure-Python int verification in verify7.py")
+    ap.add_argument("--with-m8", action="store_true", help="Also run Stage 7: verify all three exact m=8 2-color bipartite certificates")
+    ap.add_argument("--m8-tables-dir", default=None, help="Optional directory containing prebuilt m=8 tables (otherwise rebuilt into build/)")
     ap.add_argument("--keep-build", action="store_true", help="Keep generated build/ binaries and tables after passing")
     ap.add_argument("--build-dir", default=None, help="Temporary build directory (default: ./build, or system temp if repo is read-only)")
     ap.add_argument("--cc", default=None, help="C compiler binary (default: auto-detect cc/gcc/clang)")
     args = ap.parse_args()
+    n_stages = 7 if args.with_m8 else 6
 
     t_total = time.time()
     print("=" * 94, flush=True)
-    print("MASTER VERIFICATION SUITE: Asymptotic Harborth Conjecture for K_{n,n,n} (m=7 Flag Algebras)", flush=True)
+    print("MASTER VERIFICATION SUITE: Asymptotic Harborth Conjecture for K_{n,n,n} (m=7 & m=8 Flag Algebras)", flush=True)
     print(f"Python: {sys.version.split()[0]} | Flags: -B -O -W error | Exact integer/rational certification", flush=True)
     print("=" * 94, flush=True)
 
@@ -201,7 +204,7 @@ def main():
         print("[SHA256SUMS] Not present yet (skipping manifest pre-check).\n", flush=True)
 
     # Step 1: Exhaustive m=6 enumeration from first principles & 1-to-1 match vs atlas6.json
-    print("[1/6] Exhaustively enumerating all 683 admissible m=6 classes & cross-checking atlas6.json ...", flush=True)
+    print(f"[1/{n_stages}] Exhaustively enumerating all 683 admissible m=6 classes & cross-checking atlas6.json ...", flush=True)
     t0_m6 = time.time()
     p0 = run_cmd(
         [sys.executable, "-B", "-O", "-W", "error", os.path.join(VER_DIR, "enum_m6.py")],
@@ -211,7 +214,7 @@ def main():
     print(f"      -> {p0.stdout.strip()} ({time.time() - t0_m6:.2f}s)", flush=True)
 
     # Step 2: Exhaustive Heffter-Edmonds exclusion of all 41 m=6 classes
-    print("[2/6] Verifying spherical unrealizability of all 41 excluded m=6 classes ...", flush=True)
+    print(f"[2/{n_stages}] Verifying spherical unrealizability of all 41 excluded m=6 classes ...", flush=True)
     t1 = time.time()
     p1 = run_cmd(
         [sys.executable, "-B", "-O", "-W", "error", os.path.join(VER_DIR, "verify_planarizations.py")],
@@ -238,7 +241,7 @@ def main():
     if args.build_dir is not None:
         created_default_parent = False
     try:
-        print(f"[3/6] Compiling C99 enumerator & table builders with {os.path.basename(cc)} ...", flush=True)
+        print(f"[3/{n_stages}] Compiling C99 enumerator & table builders with {os.path.basename(cc)} ...", flush=True)
         t2 = time.time()
         bins = {}
         for name in ("enum_m7", "build_m7_tier1", "build_m7_tier2_blocks", "build_m7_tier3_blocks"):
@@ -256,7 +259,7 @@ def main():
         print(f"      -> Compiled all C99 sources in {time.time() - t2:.2f}s (verify7 engine: {'pure Python int' if use_pure else 'C __int128 + Python int'})", flush=True)
 
         # Step 4: Export m6_flags.txt, enumerate all 164,909 m=7 flags, verify 1-to-1 match vs atlas7.jsonl.gz
-        print("[4/6] Enumerating all 164,909 m=7 flags from atlas6.json & cross-checking atlas7.jsonl.gz ...", flush=True)
+        print(f"[4/{n_stages}] Enumerating all 164,909 m=7 flags from atlas6.json & cross-checking atlas7.jsonl.gz ...", flush=True)
         t3 = time.time()
         m6_txt = os.path.join(build_dir, "m6_flags.txt")
         flags_bin = os.path.join(build_dir, "flags_m7.bin")
@@ -266,7 +269,7 @@ def main():
         print(f"      -> PASS: {n_matched:,}/164,909 m=7 flags enumerated & matched 1-to-1 with atlas7.jsonl.gz ({time.time() - t3:.2f}s)", flush=True)
 
         # Step 5: Build exact integer Tier-1, Tier-2, Tier-3 tables
-        print("[5/6] Building exact integer Tier-1, Tier-2, and Tier-3 product tables ...", flush=True)
+        print(f"[5/{n_stages}] Building exact integer Tier-1, Tier-2, and Tier-3 product tables ...", flush=True)
         t4 = time.time()
         t1_bin = os.path.join(build_dir, "m7_tier1_data.bin")
         t2_bin = os.path.join(build_dir, "m7_tier2_blocks.bin")
@@ -277,7 +280,7 @@ def main():
         print(f"      -> Built Tier-1 ({os.path.getsize(t1_bin)/(1<<20):.1f} MB), Tier-2 ({os.path.getsize(t2_bin)/(1<<20):.1f} MB), Tier-3 ({os.path.getsize(t3_bin)/(1<<20):.1f} MB) in {time.time() - t4:.2f}s", flush=True)
 
         # Step 6: Exact integer/rational verification of pure7.json and merged7.json
-        print("[6/6] Verifying exact integer certificates pure7.json and merged7.json ...", flush=True)
+        print(f"[6/{n_stages}] Verifying exact integer certificates pure7.json and merged7.json ...", flush=True)
         t5 = time.time()
         vcmd = [
             sys.executable,
@@ -295,7 +298,39 @@ def main():
         p5 = run_cmd(vcmd, label="verify7.py")
         require(not p5.stderr.strip(), f"Unexpected stderr in verify7.py: {p5.stderr}")
         print(p5.stdout.rstrip(), flush=True)
-        print(f"      -> Exact certificate checks passed in {time.time() - t5:.2f}s", flush=True)
+        print(f"      -> Exact m=7 certificate checks passed in {time.time() - t5:.2f}s", flush=True)
+
+        if args.with_m8:
+            print(f"[7/{n_stages}] Verifying exact rational m=8 2-color bipartite certificates & pure K_{{n,n,n}} composition ...", flush=True)
+            t6 = time.time()
+            m8_so = os.path.join(build_dir, "exact_bip_m8_eval.so")
+            run_cmd(
+                [cc, "-O3", "-Wall", "-Wextra", "-Werror", "-shared", "-fPIC",
+                 os.path.join(VER_DIR, "exact_bip_m8_eval.c"), "-o", m8_so],
+                label="compile exact_bip_m8_eval.c",
+            )
+            if args.m8_tables_dir is not None:
+                m8_dir = os.path.abspath(args.m8_tables_dir)
+            else:
+                m8_dir = build_dir
+                for name, extra in [("enum_bip_m8", ["-pthread"]), ("build_bip_m8_blocks", []), ("build_bip_m8_s2s4", [])]:
+                    run_cmd([cc, "-O3"] + extra + [os.path.join(VER_DIR, f"{name}.c"), "-o", os.path.join(build_dir, name)],
+                            label=f"compile {name}.c")
+                f8_bin = os.path.join(m8_dir, "flags_bip_m8.bin")
+                meta_bin = os.path.join(m8_dir, "m8_bip_meta.bin")
+                s6l7_bin = os.path.join(m8_dir, "m8_bip_s6l7.bin")
+                s2s4_bin = os.path.join(m8_dir, "m8_bip_s2s4.bin")
+                run_cmd([os.path.join(build_dir, "enum_bip_m8"), flags_bin, f8_bin], label="enum_bip_m8")
+                run_cmd([os.path.join(build_dir, "build_bip_m8_blocks"), flags_bin, f8_bin, meta_bin, s6l7_bin], label="build_bip_m8_blocks")
+                run_cmd([os.path.join(build_dir, "build_bip_m8_s2s4"), f8_bin, s2s4_bin], label="build_bip_m8_s2s4")
+            p6 = run_cmd(
+                [sys.executable, "-B", "-O", "-W", "error", os.path.join(VER_DIR, "verify_bip_m8.py"),
+                 "--m7-tables-dir", build_dir, "--m8-tables-dir", m8_dir, "--lib", m8_so, "--certs-dir", CERT_DIR],
+                label="verify_bip_m8.py",
+            )
+            require(not p6.stderr.strip(), f"Unexpected stderr in verify_bip_m8.py: {p6.stderr}")
+            print(p6.stdout.rstrip(), flush=True)
+            print(f"      -> Exact m=8 certificate checks passed in {time.time() - t6:.2f}s", flush=True)
     finally:
         if not args.keep_build and os.path.isdir(build_dir):
             shutil.rmtree(build_dir)
@@ -306,10 +341,14 @@ def main():
 
     elapsed = time.time() - t_total
     print("=" * 94, flush=True)
-    print(f"ALL 6/6 STEPS PASSED in {elapsed:.2f}s! Conclusions (Theorem 1.1 of paper/paper_knnn_flag.tex):", flush=True)
-    print("  (a) Pure topological (no external cr bounds): liminf cr(K_{n,n,n})/A(n,n,n) >= 744111616240139909/787320000000000000 (> 0.9451196670)", flush=True)
-    print("  (b) Via Balogh et al. (0.96936, no Zar):      liminf cr(K_{n,n,n})/A(n,n,n) >= 93696180448118854943/98415000000000000000 (> 0.9520518259)", flush=True)
-    print("  (c) Modulo global K_{n,2n} Zarankiewicz:      liminf cr(K_{n,n,n})/A(n,n,n) >= 756590780652748747/787320000000000000 (> 0.9609698479)", flush=True)
+    print(f"ALL {n_stages}/{n_stages} STEPS PASSED in {elapsed:.2f}s! Conclusions (paper/paper_knnn_flag.tex):", flush=True)
+    print("  Thm 1.1(a) Pure m=7 (no external cr bounds): liminf cr(K_{n,n,n})/A(n,n,n) >= 744111616240139909/787320000000000000 (> 0.9451196670)", flush=True)
+    print("  Thm 1.1(b) Via Balogh et al. (0.96936):      liminf cr(K_{n,n,n})/A(n,n,n) >= 93696180448118854943/98415000000000000000 (> 0.9520518259)", flush=True)
+    print("  Thm 1.1(c) Modulo global K_{n,2n} Zar:       liminf cr(K_{n,n,n})/A(n,n,n) >= 756590780652748747/787320000000000000 (> 0.9609698479)", flush=True)
+    if args.with_m8:
+        print("  Thm 1.3(a) Pure m=8 bipartite cr/Z:          liminf cr(K_{n,n})/Z(n,n)     >= 22980205177390852913/24000000000000000000 (> 0.9575085490)", flush=True)
+        print("  Thm 1.3(b) Pure m=7+m=8 K_{n,n,n} record:    liminf cr(K_{n,n,n})/A(n,n,n) >= 233391754239110487807911172051989/246037500000000000000000000000000 (> 0.9486023644)", flush=True)
+        print("  Thm 1.4/Cor 1.5 Stability & Zar >= 1/20:     gamma_8(4/5) > 0.9499923041, gamma_8(6/5) > 0.9405543968 => cr/Z > 1.0005543968 at V_avg >= 1/20", flush=True)
     print("=" * 94, flush=True)
 
 
