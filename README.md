@@ -1,5 +1,8 @@
 # Asymptotic Lower Bounds for Harborth's Conjecture on $K_{n,n,n}$ ($m = 7$ Topological Flag Algebras)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24775987.svg)](https://doi.org/10.5281/zenodo.24775987)
+[![Latest Release](https://img.shields.io/github/v/release/schulzee/harborth-knnn-flag)](https://github.com/schulzee/harborth-knnn-flag/releases/latest)
+
 **Author:** Thomas Schulze  
 Self-contained exact-integer verification bundle and standalone LaTeX preprint ([`paper/paper_knnn_flag.pdf`](paper/paper_knnn_flag.pdf) / [`paper/paper_knnn_flag.tex`](paper/paper_knnn_flag.tex)) for **Theorems 1.1 and 1.2**:
 
