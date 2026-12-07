@@ -1,5 +1,6 @@
 {
-  "release_date": "2026-12-03",
+  "version": "3.0.0",
+  "release_date": "2026-12-07",
   "atlas6_count": 683,
   "excluded6_count": 41,
   "atlas7_count": 164909,
@@ -33,6 +34,50 @@
       "balogh_096936_clipped_dec10": "0.9520518259",
       "balogh_096936_unclipped_exact": "93696180498198094943/98415000000000000000",
       "balogh_096936_unclipped_dec10": "0.9520518264"
+    },
+    "pure_m8_v3_09563.json": {
+      "version": "3.0.0",
+      "sha256": "a534de225bfdc3cf65699507a4b28a2709f4947aa949bed2a94d424f12495dcd",
+      "mode": "ZAR",
+      "active_zar": {"1": "499062429/1000000000000"},
+      "lb_clipped_exact": "755973995461043143/787320000000000000",
+      "lb_clipped_dec10": "0.9601864495",
+      "lb_unclipped_exact": "755973995461043143/787320000000000000",
+      "lb_unclipped_dec10": "0.9601864495",
+      "pure_m8_v1_clipped_exact": "1882143606577906521532729928409193/1968300000000000000000000000000000",
+      "pure_m8_v1_clipped_dec10": "0.9562280173",
+      "pure_m8_v2_clipped_exact": "3011601056132682941138075004073531/3149280000000000000000000000000000",
+      "pure_m8_v2_clipped_dec10": "0.9562824061",
+      "balogh_096936_clipped_exact": "94215836517824966027/98415000000000000000",
+      "balogh_096936_clipped_dec10": "0.9573320786"
+    },
+    "balogh_v3_09589.json": {
+      "version": "3.0.0",
+      "sha256": "6fcae0e1e07a8c6e9e776cf7dbc546fb9816149001b79b874c609539789b7541",
+      "mode": "ZAR",
+      "active_zar": {"1": "1251732877/1000000000000"},
+      "lb_clipped_exact": "760589552273735731/787320000000000000",
+      "lb_clipped_dec10": "0.9660488140",
+      "lb_unclipped_exact": "760589552273735731/787320000000000000",
+      "lb_unclipped_dec10": "0.9660488140",
+      "balogh_096936_clipped_exact": "94369116990137671751/98415000000000000000",
+      "balogh_096936_clipped_dec10": "0.9588895695",
+      "balogh_096936_unclipped_exact": "94369116990137671751/98415000000000000000",
+      "balogh_096936_unclipped_dec10": "0.9588895695"
+    },
+    "merged7_v3_09661.json": {
+      "version": "3.0.0",
+      "sha256": "e496ddb4a004934ac2914a3d3750b7f36f4459e0f07dee7eef0639bdd130e58e",
+      "mode": "ZAR",
+      "active_zar": {"1": "1537912027/1000000000000"},
+      "lb_clipped_exact": "1521293297646644731/1574640000000000000",
+      "lb_clipped_dec10": "0.9661213341",
+      "lb_unclipped_exact": "1521293297646644731/1574640000000000000",
+      "lb_unclipped_dec10": "0.9661213341",
+      "balogh_096936_clipped_exact": "188430338326833912527/196830000000000000000",
+      "balogh_096936_clipped_dec10": "0.9573252976",
+      "balogh_096936_unclipped_exact": "188430338326833912527/196830000000000000000",
+      "balogh_096936_unclipped_dec10": "0.9573252976"
     }
   },
   "m8_bipartite_count": 357491,
@@ -44,6 +89,15 @@
       "gamma8_clipped_dec10": "0.9575085490",
       "knnn_pure_composition_exact": "233391754239110487807911172051989/246037500000000000000000000000000",
       "knnn_pure_composition_dec10": "0.9486023644"
+    },
+    "bip_m8_pure_v2_cert.json.gz": {
+      "version": "3.0.0",
+      "sha256": "ee810428badb6e24517da76f2acbe996b934632d03d2d3ec5872411c266cab0d",
+      "slope": "0",
+      "gamma8_clipped_exact": "110372242306411920313/115200000000000000000",
+      "gamma8_clipped_dec12": "0.958092381132",
+      "knnn_pure_v3_composition_exact": "3011601056132682941138075004073531/3149280000000000000000000000000000",
+      "knnn_pure_v3_composition_dec10": "0.9562824061"
     },
     "bip_m8_c08_cert.json.gz": {
       "slope": "4/5",

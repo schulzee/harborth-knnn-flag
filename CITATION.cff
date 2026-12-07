@@ -6,8 +6,8 @@ authors:
   - family-names: Schulze
     given-names: Thomas
 repository-code: "https://github.com/schulzee/harborth-knnn-flag"
-version: "2.0.0"
-date-released: "2026-12-03"
+version: "3.0.0"
+date-released: "2026-12-07"
 keywords:
   - crossing number
   - Harborth conjecture

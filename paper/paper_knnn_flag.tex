@@ -19,40 +19,36 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\E}{\mathbb{E}}
 
-\title{\Large\bfseries Asymptotic Lower Bounds for Harborth's Conjecture on $K_{n,n,n}$ via $m = 7$ Tripartite and $m = 8$ Bipartite Topological Flag Algebras}
+\title{\Large\bfseries Asymptotic Lower Bounds and Stability Barriers for Harborth's Conjecture on $K_{n,n,n}$ via $m = 7$ Tripartite and $m = 8$ Bipartite Topological Flag Algebras}
 \author{Thomas Schulze\\
-\small (AI-assisted mathematical research preprint; not yet refereed by a human mathematician; see Section~\ref{sec:verification})}
+\small (AI-assisted preprint; not yet refereed by a human mathematician; see Section~\ref{sec:verification})}
 \date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Harborth's conjecture asserts that the crossing number of the complete tripartite graph $K_{l,m,n}$ equals $A(l,m,n)$, the count achieved by Harborth's six-ray (three-line) straight-line drawing; for balanced $K_{n,n,n}$, $A(n,n,n) = \frac{9}{16}n^4 + O(n^3)$. Using a complete $m = 7$ tripartite topological flag-algebra relaxation ($164{,}909$ canonical $7$-vertex reduced flags, reconstructed from scratch via the complete $683$-class $m = 6$ atlas and refined by exhaustively excluding $41$ spherically unrealizable $6$-vertex classes) together with exact integer sum-of-squares certificates over the common denominator $60{,}480 \times 10^{12}$, we prove three $m = 7$ asymptotic lower bounds:
+Harborth's conjecture asserts that the general topological crossing number $\crnum(K_{l,m,n})$ of the complete tripartite graph equals $A(l,m,n)$, the count achieved by Harborth's six-ray straight-line drawing; for balanced $K_{n,n,n}$, $A(n,n,n) = \frac{9}{16}n^4 + O(n^3)$. Using a complete $m = 7$ tripartite topological flag-algebra relaxation ($164{,}909$ canonical $7$-vertex reduced flags, reconstructed from scratch via the complete $683$-class $m = 6$ atlas and refined by exhaustively excluding $41$ spherically unrealizable $6$-vertex classes) together with a complete $357{,}491$-class order-$8$ two-color bipartite relaxation and exact integer sum-of-squares certificates verified in $100\%$ CPython standard-library arbitrary-precision integer arithmetic (zero floating-point operations, zero NumPy, zero custom C evaluators), we prove three consolidated asymptotic lower bounds for the general topological crossing number $\crnum(K_{n,n,n})$ (distinct from rectilinear bounds $\overline{\crnum}(K_{n,n,n}) \ge \crnum(K_{n,n,n})$):
 \begin{enumerate}
-  \item[\textup{\textbf{(a)}}] \emph{Pure $m = 7$ topological bound (no external crossing-number estimates):}
+  \item[\textup{\textbf{(a)}}] \emph{Pure unconditional bound (zero Zarankiewicz, zero external crossing-number estimates):}
   \[
     \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
-    \ge \frac{744{,}111{,}616{,}240{,}139{,}909}{787{,}320{,}000{,}000{,}000{,}000} > 0.9451196670.
+    \ge \frac{3{,}011{,}601{,}056{,}132{,}682{,}941{,}138{,}075{,}004{,}073{,}531}{3{,}149{,}280{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000} > 0.9562824061,
   \]
-  \item[\textup{\textbf{(b)}}] \emph{Without Zarankiewicz's conjecture (via Balogh et al., 2026, $\crnum(K_{n,n}) \ge 0.96936\,Z(n,n) + o(n^4)$):}
+  composing a converged order-$8$ two-color bipartite floor $\liminf_{n\to\infty}\crnum(K_{n,n})/Z(n,n) \ge \gamma_8^{\mathrm{v2}}(0) := \frac{110{,}372{,}242{,}306{,}411{,}920{,}313}{115{,}200{,}000{,}000{,}000{,}000{,}000} > 0.958092381132$ with an exact $m = 7$ certificate via merged-side $K_{n,2n}$ sampling.
+  \item[\textup{\textbf{(b)}}] \emph{Without Zarankiewicz's conjecture (via Balogh et al., 2026, $\crnum(K_{n,n}) \ge \frac{96{,}936}{100{,}000}\,Z(n,n) + o(n^4)$):}
   \[
     \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
-    \ge \frac{93{,}696{,}180{,}448{,}118{,}854{,}943}{98{,}415{,}000{,}000{,}000{,}000{,}000} > 0.9520518259.
+    \ge \frac{94{,}369{,}116{,}990{,}137{,}671{,}751}{98{,}415{,}000{,}000{,}000{,}000{,}000} > 0.9588895695.
   \]
-  \item[\textup{\textbf{(c)}}] \emph{Modulo global Zarankiewicz for $K_{n,2n}$ (e.g., Schaefer--\v{S}tefankovi\v{c}, 2026):}
+  \item[\textup{\textbf{(c)}}] \emph{Conditional on global Zarankiewicz for $K_{n,2n}$ ($+G_1$, $\gamma = 1$, e.g., Schaefer--\v{S}tefankovi\v{c}, 2026):}
   \[
     \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
-    \ge \frac{756{,}590{,}780{,}652{,}748{,}747}{787{,}320{,}000{,}000{,}000{,}000} > 0.9609698479,
+    \ge \frac{1{,}521{,}293{,}297{,}646{,}644{,}731}{1{,}574{,}640{,}000{,}000{,}000{,}000} > 0.9661213341,
   \]
-  reducing the remaining asymptotic gap to Harborth's conjecture to $3.903\%$.
+  reducing the remaining asymptotic gap to Harborth's conjecture to $3.388\%$.
 \end{enumerate}
-Second, extending the $888$ two-color $m = 7$ flags to the complete $357{,}491$-class order-$8$ two-color bipartite relaxation ($36$ order-$8$ and $9$ lifted order-$7$ Cauchy--Schwarz PSD blocks), we certify three exact rational, zero-float rank-$1$ certificates using no external crossing-number estimates: (i) $\liminf_{n\to\infty}\crnum(K_{n,n})/Z(n,n) \ge \gamma_8(0) := \frac{22{,}980{,}205{,}177{,}390{,}852{,}913}{24{,}000{,}000{,}000{,}000{,}000{,}000} > 0.9575085490$, which composes via merged-side $K_{n,2n}$ uniform-$n$-subset sampling with our $m = 7$ certificate to sharpen the pure (zero external crossing-number estimates) tripartite bound to
-\[
-  \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
-  \ge \frac{233{,}391{,}754{,}239{,}110{,}487{,}807{,}911{,}172{,}051{,}989}{246{,}037{,}500{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000} > 0.9486023644;
-\]
-and (ii) quantitative bipartite crossing-stability bounds $\crnum(D)/Z(m,N) - c\,V_{\mathrm{avg}}(D) \ge \gamma_8(c) - o(1)$ for all unbalanced $K_{m,N}$ ($\min(m,N)\to\infty$) at $c = 4/5$ ($\gamma_8(4/5) > 0.9499923041$) and $c = 6/5$ ($\gamma_8(6/5) > 0.9405543968$), proving that every sequence of good drawings $D_{m,N}$ of $K_{m,N}$ ($\min(m,N)\to\infty$) with rotation coherence $\liminf V_{\mathrm{avg}}(D_{m,N}) \ge 0.0495380027$ satisfies $\liminf \crnum(D_{m,N})/Z(m,N) \ge 1$ (in particular, $\liminf V_{\mathrm{avg}}(D_{m,N}) \ge 1/20$ forces $\liminf \crnum(D_{m,N})/Z(m,N) > 1.0005543968$). Third, to diagnose the remaining tripartite gap, we construct an explicit sequence of two-sided cylindrical good drawings of $K_{n,n}$ achieving $(s_A, s_B, s, \alpha) \to (\frac{3}{4}, \frac{1}{2}, \frac{5}{8}, \frac{1}{3})$, refuting $\alpha \ge s - \frac{1}{4}$ and capping any scalar reduction combining $\alpha \ge f(s)$ with $\beta_0 \ge \frac{1}{2}(1-s)$ at $\frac{17}{18} \approx 0.9444 < 1$. All enumerations, exclusions, exact integer product tables, and exact rational certificates are archived in a self-contained verification bundle.
+Second, we establish quantitative order-$8$ bipartite crossing-stability bounds $\crnum(D)/Z(m,N) - c\,V_{\mathrm{avg}}(D) \ge \gamma_8(c) - o(1)$ for all unbalanced $K_{m,N}$ ($\min(m,N)\to\infty$) at $c = 4/5$ ($\gamma_8(4/5) > 0.9499923041$) and $c = 6/5$ ($\gamma_8(6/5) > 0.9405543968$), proving that every sequence of good drawings $D_{m,N}$ with rotation coherence $\liminf V_{\mathrm{avg}}(D_{m,N}) \ge 0.0495380027$ satisfies $\liminf \crnum(D_{m,N})/Z(m,N) \ge 1$ (and $> 1.0005543968$ at $\liminf V_{\mathrm{avg}} \ge 1/20$). Third, we prove two exact structural barriers diagnosing the remaining gap to~$1$: (i)~an explicit sequence of two-sided cylindrical good drawings of $K_{n,n}$ achieving $(s_A, s_B, s, \alpha) \to (\frac{3}{4}, \frac{1}{2}, \frac{5}{8}, \frac{1}{3})$, capping any scalar two-inequality reduction at $\frac{17}{18} \approx 0.9444 < 1$; and (ii)~an explicit continuous family of spherical geodesic good drawings $\mathrm{Tet}(4) + \text{weighted }\mathrm{Oct}(6)$ realizing exact $\crnum(D(t; a, b, c)) = Z(4t, 2M)$ on all finite weighted blowups and limiting densities $(R, V_X, V_Y, V_{\mathrm{avg}}) = (1, 0, \frac{3}{2}pqr, \frac{3}{4}pqr)$ over $(p,q,r) \in \Delta_2$ ($V_{\mathrm{avg}} \le \frac{1}{36}$), refuting every linear bipartite stability inequality $R(K_{n,n}) \ge 1 + c_{\mathrm{bip}} V_{\mathrm{avg}}$ ($c_{\mathrm{bip}} > 0$) and matching the $K_{n,2n}$ marginal coherence of our $m = 7$ $+G_1$ primal optimum. Harborth's conjecture for general $l \ge 3$ remains open. All enumerations, exclusions, exact integer product tables, and exact rational certificates are archived in a self-contained verification bundle.
 \end{abstract}
 
 %=============================================================================
@@ -60,7 +56,7 @@ and (ii) quantitative bipartite crossing-stability bounds $\crnum(D)/Z(m,N) - c\
 \label{sec:intro}
 %=============================================================================
 
-\subsection{Harborth's conjecture for $K_{n,n,n}$}
+\subsection{Harborth's conjecture for \texorpdfstring{$K_{n,n,n}$}{K\_(n,n,n)}}
 The \emph{crossing number} $\crnum(G)$ of a simple graph $G$ is the minimum number of edge crossings over all drawings of $G$ in the plane (or equivalently on the sphere $S^2$). By standard local arc-exchange arguments, $\crnum(G)$ is attained by a \emph{good drawing} (also called a \emph{simple topological graph}), in which no two adjacent edges cross, every two independent edges cross at most once, and no three edges meet at a common interior point.
 
 For the complete bipartite graph $K_{m,n}$, Zarankiewicz's construction yields the upper bound $\crnum(K_{m,n}) \le Z(m,n) := z(m)z(n)$, where $z(k) := \lfloor k/2 \rfloor \lfloor (k-1)/2 \rfloor$. For the complete tripartite graph $K_{l,m,n}$, Harborth~\cite{Har71} constructed straight-line drawings placing the three vertex classes along three lines through the origin (six alternating rays, with each color class split nearly equally between opposite rays of its line), giving $\crnum(K_{l,m,n}) \le A(l,m,n)$ (also denoted $H(l,m,n)$). For balanced $K_{n,n,n}$, Harborth's bound has leading asymptotic behavior
@@ -69,33 +65,33 @@ For the complete bipartite graph $K_{m,n}$, Zarankiewicz's construction yields t
 \]
 Harborth's conjecture asserts that $\crnum(K_{l,m,n}) = A(l,m,n)$ for all positive integers $l,m,n$. In particular, it implies $\lim_{n\to\infty} \crnum(K_{n,n,n})/A(n,n,n) = 1$, where existence of the limit follows from monotonicity of $\crnum(K_{k,k,k})/k^4$ under uniform $k$-per-part induced subdrawing averaging.
 
-For general (topological, not necessarily rectilinear) drawings of $K_{n,n,n}$, Gethner, Hogben, Lidick\'y, Pfender, Ruiz, and Young~\cite{GHLPRY} established the lower bound $\liminf_{n\to\infty}\crnum(K_{n,n,n})/A(n,n,n) \ge 2/3 \approx 0.6667$ (and $0.973$ for \emph{rectilinear} drawings $\overline{\crnum}(K_{n,n,n})$ via rectilinear flag algebras; combining the counting framework of~\cite{GHLPRY} with the exact value $\crnum(K_{3,3,3}) = 15$ of Ouyang~\cite{Ouy25} yields $56/81 \approx 0.6914$ for topological drawings). For complete bipartite graphs, Balogh, Layman, Lidick\'y, Pfender, Salazar, Spiro, and Volec~\cite{BLS26} recently used topological flag algebras to prove $\crnum(K_{n,n}) \ge 0.96936\,Z(n,n) + o(n^4)$, while Schaefer and \v{S}tefankovi\v{c}~\cite{SS26} announced a proof of Zarankiewicz's conjecture $\crnum(K_{m,n}) = Z(m,n)$.
+It is essential to distinguish the \emph{general topological} crossing number $\crnum(K_{n,n,n})$ from the \emph{rectilinear (straight-line)} crossing number $\overline{\crnum}(K_{n,n,n})$, which is at least as large ($\overline{\crnum}(K_{n,n,n}) \ge \crnum(K_{n,n,n})$). For general topological drawings of $K_{n,n,n}$, Gethner, Hogben, Lidick\'y, Pfender, Ruiz, and Young~\cite{GHLPRY} established the classical lower bound $\liminf_{n\to\infty}\crnum(K_{n,n,n})/A(n,n,n) \ge 2/3 \approx 0.6667$ (whereas for rectilinear drawings $\overline{\crnum}(K_{n,n,n})$ they obtained $> 0.973$ via rectilinear flag algebras; combining the counting framework of~\cite{GHLPRY} with the exact value $\crnum(K_{3,3,3}) = 15$ of Ouyang~\cite{Ouy25} yields $56/81 \approx 0.6914$ for topological drawings). For complete bipartite graphs, Balogh, Layman, Lidick\'y, Pfender, Salazar, Spiro, and Volec~\cite{BLS26} used topological flag algebras to prove $\crnum(K_{n,n}) \ge 0.96936\,Z(n,n) + o(n^4)$ (Theorem~4), while Schaefer and \v{S}tefankovi\v{c}~\cite{SS26} announced a proof of Zarankiewicz's conjecture $\crnum(K_{m,n}) = Z(m,n)$.
 
 \subsection{Main results}
-\begin{theorem}[Asymptotic $m = 7$ Topological Flag-Algebra Bounds for $K_{n,n,n}$]
+\begin{theorem}[Consolidated $m = 7 / m = 8$ Topological Flag-Algebra Bounds for $K_{n,n,n}$]
 \label{thm:main-flag}
-For good drawings of $K_{n,n,n}$ as $n \to \infty$:
+For good topological drawings of $K_{n,n,n}$ as $n \to \infty$:
 \begin{enumerate}
-  \item[\textup{\textbf{(a)}}] \textup{\textbf{(Unconditional pure topological bound.)}} Using no external crossing-number lower bounds,
+  \item[\textup{\textbf{(a)}}] \textup{\textbf{(Pure unconditional topological bound.)}} Using no Zarankiewicz assumption and no external crossing-number lower bounds (composing the $m = 7$ certificate \path{pure_m8_v3_09563.json} with the pure $m = 8$ two-color bipartite floor $\gamma_8^{\mathrm{v2}}(0)$ of Theorem~\ref{thm:bip-m8-pure}(a)),
   \[
     \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
-    \ge \frac{744{,}111{,}616{,}240{,}139{,}909}{787{,}320{,}000{,}000{,}000{,}000} > 0.9451196670.
+    \ge \frac{3{,}011{,}601{,}056{,}132{,}682{,}941{,}138{,}075{,}004{,}073{,}531}{3{,}149{,}280{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000} > 0.9562824061.
   \]
-  \item[\textup{\textbf{(b)}}] \textup{\textbf{(Without Zarankiewicz, via Balogh et al.~\cite{BLS26}.)}} Assuming $\crnum(K_{n,n}) \ge 0.96936\,Z(n,n) + o(n^4)$,
+  \item[\textup{\textbf{(b)}}] \textup{\textbf{(Without Zarankiewicz, via Balogh et al.~\cite[Theorem~4]{BLS26}.)}} Assuming $\crnum(K_{n,n}) \ge \frac{96{,}936}{100{,}000}\,Z(n,n) + o(n^4)$ (using \path{balogh_v3_09589.json}),
   \[
     \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
-    \ge \frac{93{,}696{,}180{,}448{,}118{,}854{,}943}{98{,}415{,}000{,}000{,}000{,}000{,}000} > 0.9520518259.
+    \ge \frac{94{,}369{,}116{,}990{,}137{,}671{,}751}{98{,}415{,}000{,}000{,}000{,}000{,}000} > 0.9588895695.
   \]
-  \item[\textup{\textbf{(c)}}] \textup{\textbf{(Modulo global $K_{n,2n}$ Zarankiewicz.)}} Assuming $\crnum(K_{n,2n}) \ge (1 - o(1)) Z(n,2n)$ (which follows from~\cite[Theorem~2]{SS26}),
+  \item[\textup{\textbf{(c)}}] \textup{\textbf{(Conditional on global $K_{n,2n}$ Zarankiewicz, $+G_1$.)}} Assuming $\crnum(K_{n,2n}) \ge (1 - o(1)) Z(n,2n)$ (e.g., \cite[Theorem~2]{SS26}; using \path{merged7_v3_09661.json}),
   \[
     \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
-    \ge \frac{756{,}590{,}780{,}652{,}748{,}747}{787{,}320{,}000{,}000{,}000{,}000} > 0.9609698479.
+    \ge \frac{1{,}521{,}293{,}297{,}646{,}644{,}731}{1{,}574{,}640{,}000{,}000{,}000{,}000} > 0.9661213341.
   \]
 \end{enumerate}
-In all three parts, the stated fractions are exact rational numbers verified from integer sum-of-squares certificates over common denominator $60{,}480 \times 10^{12}$, and the decimal lower bounds are strictly truncated (rounded down). Because the dual PSD entries are $O(10^2)$, the finite-$n$ error term $-O(1/n)$ has a large constant and the bounds are strictly asymptotic.
+In all three parts, the stated fractions are exact rational numbers verified in $100\%$ CPython standard-library arbitrary-precision integer arithmetic (zero floating-point operations, zero NumPy, zero custom C evaluators) over common denominator $60{,}480 \times 10^{12}$, and the decimal lower bounds are strictly truncated (rounded down). The earlier \texttt{v2.0.0} certificates (\path{pure7.json}, \path{merged7.json}, \path{bip_m8_pure_cert.json.gz}) are also retained in the bundle for backward compatibility (Table~\ref{tab:bounds}). Because the dual PSD entries are $O(10^2)$, the finite-$n$ error term $-O(1/n)$ has a large constant and the bounds are strictly asymptotic.
 \end{theorem}
 
-To understand the structural barrier between $0.961$ and $1$, consider a good drawing $D$ of $K_{n,n}$ with parts $A, B$. Let $\alpha(D) := \E[\crnum_D(K_{2,2})]$ be the crossing density of induced $K_{2,2}$ subdrawings (normalized so Zarankiewicz gives $\liminf \alpha \ge 1/4$), let $s_B(D)$ be the probability that two uniformly random distinct vertices $b_1, b_2 \in B$ induce the same cyclic rotation on a uniformly random triple $(a_1, a_2, a_3) \in \binom{A}{3}$, define $s_A(D)$ symmetrically, and put $s(D) := \frac{1}{2}(s_A(D) + s_B(D))$. Because choosing two distinct vertices from $n$ introduces an $-O(1/n)$ sampling correction, $s(D) \in [\frac{1}{2} - O(1/n), 1]$, and every limiting feasible density pair $(s, \alpha)$ satisfies $s \in [\frac{1}{2}, 1]$. In a balanced tripartite drawing of $K_{n,n,n}$ with $K_{2,2}$-crossing density $\alpha_0$ and $K_{2,1,1}$-crossing density $\beta_0$, Harborth's limit corresponds to $\alpha_0 + 2\beta_0 = \frac{3}{4}$ (since $A(n,n,n)/n^4 \to \frac{9}{16} = \frac{3}{4} \cdot \frac{3}{4}$). By standard $K_{3,2}$ rotation-agreement counting, $\beta_0 \ge \frac{1}{2}(1-s) - O(1/n)$ whenever $s$ is the average pairwise rotation-agreement density across the three bipartite pairs. Thus proving $\alpha_0 + 2\beta_0 \ge \frac{3}{4} - o(1)$ from a limiting scalar bipartite lower bound $\alpha \ge f(s)$ combined with $\beta_0 \ge \frac{1}{2}(1-s) - o(1)$ would require $f(s) \ge s - \frac{1}{4}$ for all $s \in [\frac{1}{2}, 1]$.
+To understand the structural barriers between $0.966$ and $1$, consider a good drawing $D$ of $K_{n,n}$ with parts $A, B$. Let $\alpha(D) := \E[\crnum_D(K_{2,2})]$ be the crossing density of induced $K_{2,2}$ subdrawings (normalized so Zarankiewicz gives $\liminf \alpha \ge 1/4$), let $s_B(D)$ be the probability that two uniformly random distinct vertices $b_1, b_2 \in B$ induce the same cyclic rotation on a uniformly random triple $(a_1, a_2, a_3) \in \binom{A}{3}$, define $s_A(D)$ symmetrically, and put $s(D) := \frac{1}{2}(s_A(D) + s_B(D))$. Because choosing two distinct vertices from $n$ introduces an $-O(1/n)$ sampling correction, $s(D) \in [\frac{1}{2} - O(1/n), 1]$, and every limiting feasible density pair $(s, \alpha)$ satisfies $s \in [\frac{1}{2}, 1]$. In a balanced tripartite drawing of $K_{n,n,n}$ with $K_{2,2}$-crossing density $\alpha_0$ and $K_{2,1,1}$-crossing density $\beta_0$, Harborth's limit corresponds to $\alpha_0 + 2\beta_0 = \frac{3}{4}$ (since $A(n,n,n)/n^4 \to \frac{9}{16} = \frac{3}{4} \cdot \frac{3}{4}$). By standard $K_{3,2}$ rotation-agreement counting, $\beta_0 \ge \frac{1}{2}(1-s) - O(1/n)$ whenever $s$ is the average pairwise rotation-agreement density across the three bipartite pairs. Thus proving $\alpha_0 + 2\beta_0 \ge \frac{3}{4} - o(1)$ from a limiting scalar bipartite lower bound $\alpha \ge f(s)$ combined with $\beta_0 \ge \frac{1}{2}(1-s) - o(1)$ would require $f(s) \ge s - \frac{1}{4}$ for all $s \in [\frac{1}{2}, 1]$.
 
 \begin{theorem}[Two-Sided Cylindrical Bipartite $(\alpha, s)$ Obstruction]
 \label{thm:cylinder}
@@ -111,25 +107,21 @@ Consequently, the inequality $\alpha(K_{n,n}) \ge s - \frac{1}{4}$ fails asympto
 \]
 \end{theorem}
 
-Note that Theorem~\ref{thm:main-flag}(a) already surpasses this scalar two-inequality ceiling $17/18 \approx 0.94444$ purely unconditionally ($> 0.945119$), demonstrating that genuinely $3$-colored and higher-order $m = 7$ flag interactions are doing essential work.
+Note that even the standalone $m = 7$ bound ($> 0.945119$) already surpasses this scalar two-inequality ceiling $17/18 \approx 0.94444$ unconditionally, and Theorem~\ref{thm:main-flag}(a) pushes this unconditional margin past $0.956282$, demonstrating that genuinely $3$-colored and higher-order flag interactions are doing essential work.
 
-We further sharpen the pure (zero external crossing-number estimates) tripartite bound and establish quantitative bipartite crossing-stability theorems by moving the two-color bipartite sector to order $m = 8$. For a good drawing $D$ of $K_{m,N}$ with bipartition $(X,Y)$ ($m,N \ge 3$), define the symmetric rotation-coherence density $V_{\mathrm{avg}}(D) := 2s(D) - 1 = \frac{1}{2}(V_{R1}(X;Y) + V_{R1}(Y;X)) \in [-O(m^{-1}+N^{-1}), 1]$, where $V_{R1}(X;Y) := 2 s_Y(D) - 1$ is the excess of same- over opposite-oriented vertex pairs in $Y$ per triple in $X$. Note that $V_{\mathrm{avg}} = O(m^{-1}+N^{-1})$ on Zarankiewicz's optimal drawing (where every triple splits $50/50$ for even side lengths and nearest-even for odd side lengths), whereas $V_{\mathrm{avg}} = 1$ on straight-line convex drawings with the two color classes on consecutive arcs (where every $K_{2,2}$ crosses and $\crnum(D)/Z(m,N) \to 4$).
+We further sharpen the two-color bipartite sector to order $m = 8$. For a good drawing $D$ of $K_{m,N}$ with bipartition $(X,Y)$ ($m,N \ge 3$), define the symmetric rotation-coherence density $V_{\mathrm{avg}}(D) := 2s(D) - 1 = \frac{1}{2}(V_X(D) + V_Y(D)) \in [-O(m^{-1}+N^{-1}), 1]$, where $V_X(D) := 2 s_Y(D) - 1$ (resp.\ $V_Y(D) := 2 s_X(D) - 1$) is the excess of same- over opposite-oriented vertex pairs in $Y$ per triple in $X$ (resp.\ pairs in $X$ per triple in $Y$). Note that $V_{\mathrm{avg}} = O(m^{-1}+N^{-1})$ on Zarankiewicz's optimal drawing, whereas $V_{\mathrm{avg}} = 1$ on straight-line convex drawings with the two color classes on consecutive arcs (where $\crnum(D)/Z(m,N) \to 4$).
 
-\begin{theorem}[Order-$8$ Bipartite Bound and Improved Pure $K_{n,n,n}$ Lower Bound]
+\begin{theorem}[Order-$8$ Pure Bipartite Floor and Pure $K_{n,n,n}$ Composition]
 \label{thm:bip-m8-pure}
 Using no external crossing-number estimates (relying only on elementary topology, Cauchy--Schwarz, and the internal flag catalogs):
 \begin{enumerate}
-  \item[\textup{\textbf{(a)}}] Every sequence of good drawings $D_n$ of $K_{n,n}$ satisfies the uniform finite-order estimate $\crnum(D_n) \ge \gamma_8(0)\,Z(n,n) - O(n^3)$, and hence
+  \item[\textup{\textbf{(a)}}] \textup{\textbf{(Converged pure $m = 8$ bipartite floor, \path{bip_m8_pure_v2_cert.json.gz}.)}} Every sequence of good drawings $D_n$ of $K_{n,n}$ satisfies the uniform finite-order estimate $\crnum(D_n) \ge \gamma_8^{\mathrm{v2}}(0)\,Z(n,n) - O(n^3)$, and hence
   \[
     \liminf_{n\to\infty}\frac{\crnum(K_{n,n})}{Z(n,n)}
-    \ge \gamma_8(0) := \frac{22{,}980{,}205{,}177{,}390{,}852{,}913}{24{,}000{,}000{,}000{,}000{,}000{,}000} > 0.9575085490.
+    \ge \gamma_8^{\mathrm{v2}}(0) := \frac{110{,}372{,}242{,}306{,}411{,}920{,}313}{115{,}200{,}000{,}000{,}000{,}000{,}000} > 0.958092381132,
   \]
-  \item[\textup{\textbf{(b)}}] Composing Part~(a) with the $m = 7$ certificate \path{merged7.json} of Theorem~\ref{thm:main-flag} via merged-side $K_{n,2n}$ uniform-$n$-subset sampling gives
-  \[
-    \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
-    \ge \frac{233{,}391{,}754{,}239{,}110{,}487{,}807{,}911{,}172{,}051{,}989}{246{,}037{,}500{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000} > 0.9486023644,
-  \]
-  improving Theorem~\ref{thm:main-flag}(a) by $+0.0034826974$ with zero external crossing-number estimates.
+  verified end-to-end across all $357{,}491$ order-$8$ flags and $888$ order-$7$ bipartite flags in $100\%$ CPython standard-library arbitrary-precision integer arithmetic (\path{verifiers/verify_bip_m8_v2_pure_python.py}, superseding the earlier \texttt{v2.0.0} floor $\gamma_8(0) > 0.9575085490$ by $+0.0005838321$).
+  \item[\textup{\textbf{(b)}}] Composing Part~(a) with the $m = 7$ certificate \path{pure_m8_v3_09563.json} via merged-side $K_{n,2n}$ uniform-$n$-subset sampling yields Theorem~\ref{thm:main-flag}(a) ($> 0.9562824061$, improving \texttt{v2.0.0}'s $0.9486023644$ by $+0.0076800417$ with zero external crossing-number estimates).
 \end{enumerate}
 \end{theorem}
 
@@ -156,12 +148,39 @@ Let $v_* := \frac{1 - \gamma_8(6/5)}{6/5} = \frac{3{,}804{,}518{,}601{,}391{,}73
 \]
 \end{corollary}
 
+In light of Corollary~\ref{cor:zar-5pct} (which proves $\crnum/Z > 1$ whenever $V_{\mathrm{avg}} \ge 1/20$), it is natural to ask whether Zarankiewicz's conjecture itself admits a linear quantitative stability strengthening $\crnum(D)/Z(m,N) \ge 1 + c_{\mathrm{bip}} V_{\mathrm{avg}}(D) - o(1)$ for some $c_{\mathrm{bip}} > 0$ — which, if true, would immediately sharpen the $m = 7$ $+G_1$ tripartite bound of Theorem~\ref{thm:main-flag}(c) since our $+G_1$ primal optimum has $K_{n,2n}$ marginal $R = 1$ and $V_{\mathrm{avg}} \approx 0.017042 > 0$. Our final main theorem refutes every such linear stability inequality completely.
+
+\begin{theorem}[Exact Two-Color Bipartite Stability Barrier: $\mathrm{Tet}(4) + \text{weighted }\mathrm{Oct}(6)$]
+\label{thm:tet4-oct6}
+For every quadruple of positive integers $(t; a, b, c)$ with $M := a + b + c$, there exists an explicit good spherical geodesic drawing $D(t; a, b, c)$ of $K_{4t, 2M}$ on $S^2$ (cloning the $4$ vertices of a regular tetrahedron $X = \mathrm{Tet}(4)$ by $t$ each and the $3$ antipodal pairs of an inscribed octahedron $Y = \mathrm{Oct}(6)$ by $(a, a, b, b, c, c)$) such that:
+\begin{enumerate}
+  \item[\textup{(1)}] $\crnum\bigl(D(t; a, b, c)\bigr) = Z(4t, 2M) = 2t(2t-1)M(M-1)$ \emph{identically} (exact Zarankiewicz optimality with zero lower-order error), while the exact finite distinct-pair rotation-coherence densities (as defined in Section~\ref{sec:intro}) satisfy
+  \[
+    V_X\bigl(D(t; a, b, c)\bigr) = -\frac{1}{2M - 1},
+    \qquad
+    V_Y\bigl(D(t; a, b, c)\bigr) = \frac{4t\,Q_Y - 1}{4t - 1},
+    \qquad
+    Q_Y := \frac{2abc}{\binom{2M}{3}};
+  \]
+  \item[\textup{(2)}] For every rational weight triple $(p, q, r) \in \Delta_2 := \{(p,q,r) \in \R_{\ge 0}^3 : p+q+r = 1\}$, along sequences $(a_k, b_k, c_k)/M_k \to (p, q, r)$ with $M_k \to \infty$ and $t_k \to \infty$ (in particular on balanced $K_{n,n}$ with $n = 4t = 2M \to \infty$),
+  \[
+    R(p, q, r) := \lim_{k\to\infty}\frac{\crnum(D_k)}{Z(4t_k, 2M_k)} = (p + q + r)^2 = 1,
+  \]
+  \[
+    V_X(p, q, r) = 0, \qquad
+    V_Y(p, q, r) = \frac{3}{2}\,pqr, \qquad
+    V_{\mathrm{avg}}(p, q, r) = \frac{3}{4}\,pqr \in \left[0, \frac{1}{36}\right].
+  \]
+\end{enumerate}
+Consequently, no linear stability inequality $\crnum(D)/Z(n,n) \ge 1 + c_{\mathrm{bip}} V_{\mathrm{avg}}(D) - o(1)$ holds for any $c_{\mathrm{bip}} > 0$ on good drawings of $K_{n,n}$ (nor on $K_{n,2n}$); in fact, $R = 1$ is realized continuously across the entire interval $V_{\mathrm{avg}} \in [0, \frac{1}{36}]$, strictly containing the $K_{n,2n}$ marginal coherence ($V_{\mathrm{avg}} \approx 0.017042$) of the $m = 7$ $+G_1$ primal optimum.
+\end{theorem}
+
 %=============================================================================
-\section{Reduced Topological Flags and the $m = 7$ Relaxation}
+\section{Reduced Topological Flags and the \texorpdfstring{$m = 7$}{m = 7} Relaxation}
 \label{sec:flags}
 %=============================================================================
 
-\subsection{Reduced $m$-vertex topological flags}
+\subsection{Reduced \texorpdfstring{$m$}{m}-vertex topological flags}
 Given a good drawing $D$ of $K_{n,n,n}$ with vertex color classes $V_0, V_1, V_2$ ($|V_i| = n$), an induced $m$-vertex subdrawing $F = D[U]$ ($|U| = m$) determines a \emph{reduced topological flag} recording:
 \begin{itemize}
   \item the color assignment $c : U \to \{0,1,2\}$ (with sorted color-class partition $(p_0, p_1, p_2)$, $p_0 \ge p_1 \ge p_2$, $p_0 + p_1 + p_2 = m$);
@@ -177,7 +196,7 @@ Every good drawing $F$ of a tripartite subdrawing satisfies three exact topologi
   \item \emph{Full $m$-vertex Hanani--Tutte parity system:} there exists a binary crossing assignment on all independent edge pairs consistent with the $K_{2,2}$ sum $\chi_4$ and the $K_{2,1,1}$ sum $c_{2,1,1}$ that satisfies the full $\mathbb{F}_2$ Hanani--Tutte / Tutte--Wu cycle-intersection parity equations $R(z, z') \equiv 0 \pmod 2$ for every pair of basis cycles $z, z'$~\cite{Tut70}.
 \end{enumerate}
 
-\subsection{Complete $m = 6$ enumeration and spherical exclusion of $41$ classes}
+\subsection{Complete \texorpdfstring{$m = 6$}{m = 6} enumeration and spherical exclusion of \texorpdfstring{$41$}{41} classes}
 At $m = 6$, the standalone pure-Python enumerator \path{verifiers/enum_m6.py} exhaustively enumerates all cyclic rotation systems (modulo color-preserving vertex permutations and global reflection on a highest-degree vertex) and all $\chi_4$ bitmasks across all seven tripartite partitions of $6$ vertices, solving the exact $\mathbb{F}_2$ Hanani--Tutte system to certify from first principles that there are precisely $683$ canonical admissible $6$-vertex reduced flags, matching \path{certificates/atlas6.json} $1$-to-$1$ (counts: $1, 1, 13, 13, 18, 311, 326$ for $(6,0,0), (5,1,0), (4,2,0), (4,1,1), (3,3,0), (3,2,1), (2,2,2)$).
 
 To tighten the $m = 7$ relaxation while preserving $100\%$ soundness of all lower bounds, we exhaustively test spherical realizability of candidate $m = 6$ classes via Heffter--Edmonds planarization search (\path{verifiers/verify_planarizations.py}):
@@ -190,8 +209,8 @@ To tighten the $m = 7$ relaxation while preserving $100\%$ soundness of all lowe
 Every good drawing of $K_{n,n,n}$ ($n \ge 6$) induces only $6$-vertex reduced flags among the $683$ classes exhaustively certified by \textup{\texttt{verifiers/enum\_m6.py}} in \textup{\texttt{certificates/atlas6.json}}. Moreover, as certified by \textup{\texttt{verifiers/verify\_planarizations.py}}, all $41$ classes listed in \textup{\texttt{certificates/excluded6.json}} admit no good drawing on $S^2$, leaving $642$ retained $6$-vertex classes.
 \end{proposition}
 
-\subsection{Complete $m = 7$ relaxation ($N_7 = 164{,}909$)}
-Starting from the $642$ retained $m = 6$ classes, the standalone C99 enumerator \texttt{verifiers/enum\_m7.c} extends every valid $6$-vertex flag by a seventh vertex across all eight tripartite color partitions, filtering to those reduced $7$-vertex flags for which: (i) all seven $6$-vertex induced subflags lie in the $642$ retained $m = 6$ classes, and (ii) the full $7$-vertex Hanani--Tutte parity system is feasible.
+\subsection{Complete \texorpdfstring{$m = 7$}{m = 7} relaxation (\texorpdfstring{$N_7 = 164{,}909$}{N\_7 = 164,909})}
+Starting from the $642$ retained $m = 6$ classes, the C99 enumerator \path{verifiers/enum_m7.c} extends every valid $6$-vertex flag by a seventh vertex across all eight tripartite color partitions, filtering to those reduced $7$-vertex flags for which: (i) all seven $6$-vertex induced subflags lie in the $642$ retained $m = 6$ classes, and (ii) the full $7$-vertex Hanani--Tutte parity system is feasible.
 
 \begin{proposition}[Complete $m = 7$ Atlas; certified in \textup{\texttt{enum\_m7.c}}]
 \label{prop:atlas7}
@@ -213,7 +232,7 @@ Canonical flags & $1$ & $1$ & $40$ & $45$ & $846$ & $9{,}426$ & $27{,}481$ & $12
 \end{table}
 
 \begin{remark}[Soundness of over-relaxation]
-The $164{,}909$-class atlas is a \emph{superset} of the spherically realizable $m = 7$ flags (some classes in the atlas are unrealizable on $S^2$; in particular, a single impossible $5$-vertex $(2,2,1)$ subflag rules out $51$ further $m = 6$ classes, though those classes carry negligible primal weight $\le 1.1 \times 10^{-6}$ in our optimal solutions). Because any valid dual lower bound over a superset of realizable flags remains valid over all realizable flags, retaining conservatively unexcluded classes preserves $100\%$ soundness of Theorem~\ref{thm:main-flag}.
+The $164{,}909$-class atlas is a \emph{superset} of the spherically realizable $m = 7$ flags. Because any valid dual lower bound over a superset of realizable flags remains valid over all realizable flags, retaining conservatively unexcluded classes preserves $100\%$ soundness of Theorem~\ref{thm:main-flag}.
 \end{remark}
 
 %=============================================================================
@@ -226,7 +245,7 @@ In a good drawing $D$ of $K_{n,n,n}$, sample $7$ distinct vertices uniformly at 
 \[
   w_p = \frac{\text{orbit\_size}(p)}{3^7} \cdot \binom{7}{p_0, p_1, p_2}, \qquad \sum_{p=0}^{7} w_p = 1.
 \]
-Specifically, for a flag $F \in \mathcal{F}_7$, let $c_{2,2}(F)$ be the number of crossing $K_{2,2}$ subdrawings and $c_{2,1,1}(F)$ the number of crossing $K_{2,1,1}$ subdrawings inside $F$. Since each crossing in $D$ involves $4$ vertices and is captured by $\binom{3n-4}{3} / \binom{3n}{7} = \frac{7 \cdot 6 \cdot 5 \cdot 4}{(3n)^4}(1 + O(1/n)) = \frac{840}{81 n^4}(1 + O(1/n))$ of the $7$-vertex samples, while $A(n,n,n) = \frac{9}{16}n^4 + O(n^3)$, the normalized crossing density satisfies
+Specifically, for a flag $F \in \mathcal{F}_7$, let $c_{2,2}(F)$ be the number of crossing $K_{2,2}$ subdrawings and $c_{2,1,1}(F)$ the number of crossing $K_{2,1,1}$ subdrawings inside $F$. Since each crossing in $D$ involves $4$ vertices and is captured by $\binom{3n-4}{3} / \binom{3n}{7} = \frac{840}{81 n^4}(1 + O(1/n))$ of the $7$-vertex samples, while $A(n,n,n) = \frac{9}{16}n^4 + O(n^3)$, the normalized crossing density satisfies
 \[
   \frac{\crnum(D)}{A(n,n,n)}
   = \E_{F \sim x}\!\left[\frac{6}{35}\big(c_{2,2}(F) + c_{2,1,1}(F)\big)\right] + O\!\left(\frac{1}{n}\right).
@@ -234,7 +253,7 @@ Specifically, for a flag $F \in \mathcal{F}_7$, let $c_{2,2}(F)$ be the number o
 Clearing all denominators to the single integer common denominator $D_{\mathrm{common}} = 60{,}480 = 7! \cdot 12$:
 \begin{enumerate}
   \item \textbf{Objective:} $\frac{6}{35}(c_{2,2}(F) + c_{2,1,1}(F)) = \frac{1{,}728 \cdot 6}{60{,}480}(c_{2,2}(F) + c_{2,1,1}(F))$.
-  \item \textbf{Lifted $m = 6$ $(s=4, l=5)$ PSD blocks:} There are $6$ distinct $4$-vertex types ($k = 13, 29, 64, 64, 57, 57$) whose flag-product matrices on the $683$ flags of \texttt{atlas6.json} have exact integer counts over denominator $8{,}640$ (reconstructed with zero floating-point arithmetic in \texttt{verifiers/products6.py}). Averaging over the $7$ single-vertex deletions of each $m = 7$ flag yields exact denominator $7 \times 8{,}640 = 60{,}480$.
+  \item \textbf{Lifted $m = 6$ $(s=4, l=5)$ PSD blocks:} There are $6$ distinct $4$-vertex types ($k = 13, 29, 64, 64, 57, 57$) whose flag-product matrices on the $683$ flags of \texttt{atlas6.json} have exact integer counts over denominator $8{,}640$ (reconstructed with zero floating-point arithmetic in \path{verifiers/products6.py} and directly inside \path{verifiers/verify_m7_m8_v3_consolidated_09562_09588_09661.py}). Averaging over the $7$ single-vertex deletions of each $m = 7$ flag yields exact denominator $7 \times 8{,}640 = 60{,}480$.
   \item \textbf{All $4$ genuine $m = 7$ Tier-2 $(s \in \{1,3\})$ PSD blocks (\texttt{build\_m7\_tier2\_blocks.c}):}
   \begin{itemize}
     \item Block~0 ($s = 1, l = 4$, type $(1,0,0)$): $k = 17$, denominator $280$ (multiplier $216$);
@@ -245,8 +264,8 @@ Clearing all denominators to the single integer common denominator $D_{\mathrm{c
   \item \textbf{All $23$ genuine $m = 7$ Tier-3 $(s = 5, l = 6)$ PSD blocks (\texttt{build\_m7\_tier3\_blocks.c}):} Every $5$-vertex type has $k = n_f \in [49, 508]$ ($\sum n_f = 8{,}372$) and exact denominator $30{,}240$ (multiplier $2$).
 \end{enumerate}
 
-\subsection{Global merged bipartite Zarankiewicz cut and Balogh et al. transfer}
-In Theorem~\ref{thm:main-flag}(b)--(c), we use a single global linear inequality (\texttt{G1}, index~$1$ in \texttt{build\_m7\_tier1.c}) encoding the crossing density of the three bipartite subdrawings $K_{V_i, V \setminus V_i} \cong K_{n,2n}$ ($i \in \{0,1,2\}$). For a $7$-vertex flag $F$ with color counts $(t_0, t_1, t_2)$, define the exact integer column
+\subsection{Global merged bipartite \texorpdfstring{$G_1$}{G\_1} cut and exact \texorpdfstring{$\gamma$}{gamma}-composition}
+All three parts of Theorem~\ref{thm:main-flag} use a single global linear inequality (\texttt{G1}, index~$1$ in \path{build_m7_tier1.c}), encoding the crossing density of the three bipartite subdrawings $K_{V_i, V \setminus V_i} \cong K_{n,2n}$ ($i \in \{0,1,2\}$). For a $7$-vertex flag $F$ with color counts $(t_0, t_1, t_2)$, define the exact integer column
 \[
   g_1(F) := 6\big(4(2\,c_{2,2}(F) + c_{2,1,1}(F)) - L(t_0, t_1, t_2)\big),
   \qquad L(t_0, t_1, t_2) := \sum_{i=0}^{2} \binom{t_i}{2}\binom{7 - t_i}{2}.
@@ -255,52 +274,59 @@ Under uniform random $7$-vertex sampling from $K_{n,n,n}$, each $K_{2,2}$ crossi
 \[
   \E_{F \sim x}[g_1(F)] \ge -\frac{560}{3}(1 - \gamma) - o(1).
 \]
-Specifically:
+Uniformly sampling $n$ vertices from the $2n$-vertex side of $K_{n,2n}$ transfers any balanced bipartite lower bound $\crnum(K_{n,n}) \ge \gamma\, Z(n,n) + o(n^4)$ directly to $\crnum(K_{n,2n}) \ge \gamma\, Z(n,2n) + o(n^4)$:
 \begin{itemize}
-  \item Under global $K_{n,2n}$ Zarankiewicz ($\gamma = 1$, e.g., \cite[Theorem~2]{SS26}), $\E[g_1(F)] \ge -o(1)$.
-  \item Without Zarankiewicz, uniformly sampling $n$ vertices from the $2n$-vertex side of $K_{n,2n}$ transfers the unconditional theorem of Balogh et al.~\cite{BLS26}, $\crnum(K_{n,n}) \ge 0.96936\,Z(n,n) + o(n^4)$, directly to $\crnum(K_{n,2n}) \ge 0.96936\,Z(n,2n) + o(n^4)$, giving $\gamma = \frac{96{,}936}{100{,}000}$ and $\E[g_1(F)] \ge -\frac{560}{3}\cdot\frac{3{,}064}{100{,}000} - o(1)$.
+  \item For Part~(a), we set $\gamma = \gamma_8^{\mathrm{v2}}(0) = \frac{110{,}372{,}242{,}306{,}411{,}920{,}313}{115{,}200{,}000{,}000{,}000{,}000{,}000}$ from Theorem~\ref{thm:bip-m8-pure}(a) (using zero external crossing-number estimates) and optimize the $m = 7$ dual multiplier $M_{\mathrm{int}}[1]$ directly for this penalty slope (\path{pure_m8_v3_09563.json}).
+  \item For Part~(b), we set $\gamma = \gamma_B := \frac{96{,}936}{100{,}000}$ from Balogh et al.~\cite[Theorem~4]{BLS26} and optimize directly for $\gamma_B$ (\path{balogh_v3_09589.json}).
+  \item For Part~(c), under global $K_{n,2n}$ Zarankiewicz ($\gamma = 1$, e.g., \cite[Theorem~2]{SS26}), $\E[g_1(F)] \ge -o(1)$ (\path{merged7_v3_09661.json}).
 \end{itemize}
 
 \subsection{Exact integer sum-of-squares certification}
 \begin{proof}[Proof of Theorem~\ref{thm:main-flag}]
-Each dual certificate (\texttt{pure7.json} for Part~(a) and \texttt{merged7.json} for Parts~(b)--(c), in \texttt{certificates/}) supplies exact integers at scale $S_2 = 10^{12}$ (denominator $D_{\mathrm{tot}} = 60{,}480 \times 10^{12}$):
+Each consolidated \texttt{v3.0.0} dual certificate in \path{certificates/} (\path{pure_m8_v3_09563.json}, \path{balogh_v3_09589.json}, and \path{merged7_v3_09661.json}) supplies exact integers at scale $S_2 = 10^{12}$ (denominator $D_{\mathrm{tot}} = 60{,}480 \times 10^{12}$):
 \begin{itemize}
-  \item Partition multipliers $Y_{\mathrm{int}} \in \Z^8$ (with $\sum_{p=0}^7 w_p Y_{\mathrm{int}}[p]$ capturing the dual offset);
-  \item Non-negative Zarankiewicz multipliers $M_{\mathrm{int}} \in \Z_{\ge 0}^{22}$ (identically $0$ in \texttt{pure7.json}; only $M_{\mathrm{int}}[1] = 1{,}559{,}240{,}136$, i.e., $\frac{194{,}905{,}017}{125{,}000{,}000{,}000} \times 10^{12}$, is active in \texttt{merged7.json});
-  \item Exact integer Cholesky-like factors $R_{\mathrm{int}}$ for all $6$ lifted $m = 6$ blocks and all $4$ Tier-2 blocks, defining $Z_{\mathrm{int}} := R_{\mathrm{int}}^T R_{\mathrm{int}}$, which is \emph{provably positive semidefinite over $\Q$} by the algebraic identity $v^T R_{\mathrm{int}}^T R_{\mathrm{int}} v = \|R_{\mathrm{int}} v\|_2^2 \ge 0$;
+  \item Partition multipliers $Y_{\mathrm{int}} \in \Z^8$;
+  \item A single non-negative $G_1$ multiplier $M_{\mathrm{int}}[1] \in \Z_{\ge 0}$ (with $M_{\mathrm{int}}[r] = 0$ for all $r \ne 1$): $499{,}062{,}429$ in \path{pure_m8_v3_09563.json}, $1{,}251{,}732{,}877$ in \path{balogh_v3_09589.json}, and $1{,}537{,}912{,}027$ in \path{merged7_v3_09661.json};
+  \item Exact integer factors $R_{\mathrm{int}}$ for all $6$ lifted $m = 6$ blocks and all $4$ Tier-2 blocks, defining $Z_{\mathrm{int}} := R_{\mathrm{int}}^T R_{\mathrm{int}}$, which is \emph{provably positive semidefinite over $\Q$} by $v^T R_{\mathrm{int}}^T R_{\mathrm{int}} v = \|R_{\mathrm{int}} v\|_2^2 \ge 0$;
   \item Exact positive integer weights $W_j \in \Z_{>0}$ and integer vectors $v_j \in \Z^{n_f}$ for the active Tier-3 blocks, defining $Z_{\mathrm{int}} := \sum_j W_j v_j v_j^T \succeq 0$ over $\Q$.
 \end{itemize}
-By Razborov's flag-algebra Cauchy--Schwarz inequality~\cite{Raz07}, for every good drawing $D$ of $K_{n,n,n}$ with flag distribution $x \in \Delta^{N_7 - 1}$, every PSD matrix $Z_{\mathrm{int}} \succeq 0$ satisfies $\langle Z_{\mathrm{int}}, M(x) \rangle \ge -O(1/n)$. Evaluating the exact integer slack
+By Razborov's flag-algebra Cauchy--Schwarz inequality~\cite{Raz07}, every PSD matrix $Z_{\mathrm{int}} \succeq 0$ satisfies $\langle Z_{\mathrm{int}}, M(x) \rangle \ge -O(1/n)$. Evaluating the exact integer slack
 \[
   s(F) := 10{,}368\,S_2\,(c_{2,2}(F) + c_{2,1,1}(F))
           + D_{\mathrm{common}}\,Y_{\mathrm{int}}[p(F)]
           - D_{\mathrm{common}}\,M_{\mathrm{int}}[1]\,g_1(F)
           - \mathrm{PSD}_{\mathrm{int}}(F)
 \]
-across \emph{all} $N_7 = 164{,}909$ flags in exact integer arithmetic (with zero floating-point decisions) and letting $s_{\min}(p) := \min_{F : p(F) = p} s(F)$ gives the rigorous lower bound
+across \emph{all} $N_7 = 164{,}909$ flags in $100\%$ CPython standard-library arbitrary-precision integer arithmetic (via the script \path{verifiers/verify_m7_m8_v3_consolidated_09562_09588_09661.py}) and letting $s_{\min}(p) := \min_{F : p(F) = p} s(F)$ gives
 \begin{align*}
   \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
   \ge \frac{1}{D_{\mathrm{tot}}}\!\Bigg(
         &\sum_{p=0}^{7} w_p \big(\min(0, s_{\min}(p)) - D_{\mathrm{common}}\,Y_{\mathrm{int}}[p]\big) \\
         &- D_{\mathrm{common}}\,M_{\mathrm{int}}[1]\cdot \frac{560}{3}(1 - \gamma)
-      \Bigg)
+      \Bigg).
 \end{align*}
-(and similarly without clipping $\min(0, s_{\min}(p))$, which preserves validity by $\sum_{F:p(F)=p} x_F = w_p + O(1/n)$). Executing \texttt{verifiers/verify7.py} over all $164{,}909$ flags yields the exact rational fractions stated in Table~\ref{tab:bounds} and Theorem~\ref{thm:main-flag}.
+In all three \texttt{v3.0.0} certificates, every partition minimum slack satisfies $s_{\min}(p) < 0$, so clipped and unclipped rational bounds coincide identically, yielding the exact fractions in Table~\ref{tab:bounds} and Theorem~\ref{thm:main-flag}.
 \end{proof}
 
 \begin{table}[ht]
 \centering
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llllr@{}}
+\setlength{\tabcolsep}{2.5pt}
+\small
+\begin{tabular}{@{}lllr@{}}
 \toprule
-Part & File & External Input & Exact Rational Bound (Clipped) & Lower Bound \\
+Result (Certificate) & External Input & Exact Rational Bound (Clipped) & Lower Bound \\
 \midrule
-(a) & \texttt{pure7.json} & None & $\dfrac{744{,}111{,}616{,}240{,}139{,}909}{787{,}320{,}000{,}000{,}000{,}000}$ & $> 0.9451196670$ \\[8pt]
-(b) & \texttt{merged7.json} & Balogh~\cite{BLS26} & $\dfrac{93{,}696{,}180{,}448{,}118{,}854{,}943}{98{,}415{,}000{,}000{,}000{,}000{,}000}$ & $> 0.9520518259$ \\[8pt]
-(c) & \texttt{merged7.json} & $K_{n,2n}$ Zar.~\cite{SS26} & $\dfrac{756{,}590{,}780{,}652{,}748{,}747}{787{,}320{,}000{,}000{,}000{,}000}$ & $> 0.9609698479$ \\
+Thm.~\ref{thm:main-flag}(a) (\texttt{pure\_m8\_v3\_09563}) & None ($\gamma_8^{\mathrm{v2}}(0)$) & $\frac{3{,}011{,}601{,}056{,}132{,}682{,}941{,}138{,}075{,}004{,}073{,}531}{3{,}149{,}280{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000}$ & $> 0.9562824061$ \\[6pt]
+Thm.~\ref{thm:main-flag}(b) (\texttt{balogh\_v3\_09589}) & Balogh~\cite{BLS26} & $\frac{94{,}369{,}116{,}990{,}137{,}671{,}751}{98{,}415{,}000{,}000{,}000{,}000{,}000}$ & $> 0.9588895695$ \\[6pt]
+Thm.~\ref{thm:main-flag}(c) (\texttt{merged7\_v3\_09661}) & $K_{n,2n}$ Zar.~\cite{SS26} & $\frac{1{,}521{,}293{,}297{,}646{,}644{,}731}{1{,}574{,}640{,}000{,}000{,}000{,}000}$ & $> 0.9661213341$ \\[4pt]
+\midrule
+Legacy \texttt{v2} Pure (\texttt{pure7}) & None ($m=7$) & $\frac{744{,}111{,}616{,}240{,}139{,}909}{787{,}320{,}000{,}000{,}000{,}000}$ & $> 0.9451196670$ \\[6pt]
+Legacy \texttt{v2} Pure+$m8$ (\texttt{merged7}) & None ($\gamma_8(0)$) & $\frac{233{,}391{,}754{,}239{,}110{,}487{,}807{,}911{,}172{,}051{,}989}{246{,}037{,}500{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000}$ & $> 0.9486023644$ \\[6pt]
+Legacy \texttt{v2} Balogh (\texttt{merged7}) & Balogh~\cite{BLS26} & $\frac{93{,}696{,}180{,}448{,}118{,}854{,}943}{98{,}415{,}000{,}000{,}000{,}000{,}000}$ & $> 0.9520518259$ \\[6pt]
+Legacy \texttt{v2} +Zar (\texttt{merged7}) & $K_{n,2n}$ Zar.~\cite{SS26} & $\frac{756{,}590{,}780{,}652{,}748{,}747}{787{,}320{,}000{,}000{,}000{,}000}$ & $> 0.9609698479$ \\
 \bottomrule
 \end{tabular}
-\caption{Exact certified rational asymptotic lower bounds on $\liminf_{n\to\infty}\crnum(K_{n,n,n})/A(n,n,n)$ (all verified identically in both C \texttt{\_\_int128} and $100\%$ pure-Python arbitrary-precision \texttt{int} modes).}
+\caption{Exact certified rational asymptotic lower bounds on $\liminf_{n\to\infty}\crnum(K_{n,n,n})/A(n,n,n)$ for general topological drawings. All three \texttt{v3.0.0} certificates (\texttt{.json} files in \texttt{certificates/}) are verified in $100\%$ CPython standard-library arbitrary-precision integer arithmetic.}
 \label{tab:bounds}
 \end{table}
 
@@ -334,18 +360,24 @@ Finally, any scalar bipartite lower bound $\alpha \ge f(s)$ holding on all limit
 \end{proof}
 
 %=============================================================================
-\section{Order-$8$ Bipartite Flag Algebras, Pure Composition, and Stability}
+\section{Order-\texorpdfstring{$8$}{8} Bipartite Flag Algebras, Pure Composition, and Stability}
 \label{sec:bip-m8}
 %=============================================================================
 
-\subsection{Order-$8$ two-color bipartite catalog and exact normalizations}
-Restricting the complete $164{,}909$-class $m = 7$ catalog of Proposition~\ref{prop:m7} to two-color flags yields exactly $888$ canonical two-color $m = 7$ flags. Extending these $888$ flags by one vertex (\path{verifiers/enum_bip_m8.c}) enumerates every cyclic insertion into all neighbor rotations and every cyclic rotation of the new vertex, keeping all extensions satisfying: (i) every induced $7$-vertex rotation system lies in the valid $m = 7$ rotation set, (ii) every induced $K_{3,3}$ or $K_{4,2}$ $6$-flag lies in the valid $m = 6$ set, (iii) every induced $7$-vertex subflag lies in the $888$-flag catalog, and (iv) the whole-graph $\mathbb{F}_2$ cycle-space parity consistency check holds (using the basis of $4$-cycles through edge $(0,0)$; in the full run this final check rejects $0$ additional flags beyond (i)--(iii)). Because (i)--(iv) are necessary for every realizable good drawing, the resulting catalog $\mathcal{F}_8^{(2)}$ is a certified superset of all realizable good drawings of $K_{a,8-a}$, with exact partition counts
+\subsection{Order-\texorpdfstring{$8$}{8} two-color bipartite catalog and exact normalizations}
+Restricting the complete $164{,}909$-class $m = 7$ catalog of Proposition~\ref{prop:atlas7} to two-color flags yields exactly $888$ canonical two-color $m = 7$ flags. Extending these $888$ flags by one vertex (\path{verifiers/enum_bip_m8.c}) enumerates every cyclic insertion into all neighbor rotations and every cyclic rotation of the new vertex, keeping all extensions satisfying: (i) every induced $7$-vertex rotation system lies in the valid $m = 7$ rotation set, (ii) every induced $K_{3,3}$ or $K_{4,2}$ $6$-flag lies in the valid $m = 6$ set, (iii) every induced $7$-vertex subflag lies in the $888$-flag catalog, and (iv) the whole-graph $\mathbb{F}_2$ cycle-space parity consistency check holds (using the basis of $4$-cycles through edge $(0,0)$; in the full run this final check rejects $0$ additional flags beyond (i)--(iii)). Because (i)--(iv) are necessary for every realizable good drawing, the resulting catalog $\mathcal{F}_8^{(2)}$ is a certified superset of all realizable good drawings of $K_{a,8-a}$, with exact partition counts
 \[
   |\mathcal{F}_8^{(2)}|
   = 1_{(8,0)} + 1_{(7,1)} + 211_{(6,2)} + 62{,}266_{(5,3)} + 295{,}012_{(4,4)}
   = 357{,}491.
 \]
-In balanced $K_{n,n}$, a uniformly random $8$-subset has unordered color partition $\{8,0\},\{7,1\},\{6,2\},\{5,3\},\{4,4\}$ with asymptotic probabilities $\pi_8 = (2,16,56,112,70)/256$. For an $8$-flag $F$, let $c_{22}(F)$ be its number of crossing $K_{2,2}$ subgraphs, and let $s_{32}(F)$ (resp.\ $d_{32}(F)$) be the total number of $(3,2)$ and $(2,3)$ subgraphs whose two degree-$3$ vertices induce the same (resp.\ opposite) cyclic order on the three degree-$2$ vertices. Counting incidences in $K_{n,n}$ gives $\E[c_{22}(D[S])] = \frac{105}{16}\frac{\crnum(D)}{Z(n,n)} + O(n^{-1})$ and $\E[s_{32}(D[S]) + d_{32}(D[S])] = (56\cdot 20 + 112\cdot 40 + 70\cdot 48)/256 + O(n^{-1}) = 35 + O(n^{-1})$, whence for every $c \in \Q_{\ge 0}$,
+In balanced $K_{n,n}$, a uniformly random $8$-subset has unordered color partition $\{8,0\}$, $\{7,1\}$, $\{6,2\}$, $\{5,3\}$, or $\{4,4\}$ with asymptotic probabilities $\pi_8 = (2,16,56,112,70)/256$. For an $8$-flag $F$, let $c_{22}(F)$ be its number of crossing $K_{2,2}$ subgraphs, and let $s_{32}(F)$ (resp.\ $d_{32}(F)$) be the total number of $(3,2)$ and $(2,3)$ subgraphs whose two degree-$3$ vertices induce the same (resp.\ opposite) cyclic order on the three degree-$2$ vertices. Counting incidences in $K_{n,n}$ gives $\E[c_{22}(D[S])] = \frac{105}{16}\frac{\crnum(D)}{Z(n,n)} + O(n^{-1})$ and
+\[
+  \E\big[s_{32}(D[S]) + d_{32}(D[S])\big]
+  = \frac{56\cdot 20 + 112\cdot 40 + 70\cdot 48}{256} + O(n^{-1})
+  = 35 + O(n^{-1}),
+\]
+whence for every $c \in \Q_{\ge 0}$,
 \[
   \frac{\crnum(D_n)}{Z(n,n)} - c\,V_{\mathrm{avg}}(D_n)
   = \sum_{F \in \mathcal{F}_8^{(2)}} p(F; D_n)\!\left(\frac{16}{105}\,c_{22}(F) - \frac{c}{35}\big(s_{32}(F) - d_{32}(F)\big)\right) + O(n^{-1}).
@@ -355,23 +387,31 @@ We construct all $36$ order-$8$ Cauchy--Schwarz PSD blocks: $30$ blocks of signa
 \subsection{Proofs of Theorems~\ref{thm:bip-m8-pure} and~\ref{thm:bip-m8-stab} and Corollary~\ref{cor:zar-5pct}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:bip-m8-pure}]
-For Part~(a), the certificate \path{certificates/bip_m8_pure_cert.json.gz} ($220.8\text{ KB}$, $14$ order-$7$ and $646$ order-$8$ rank-$1$ cuts with strict positive integer weights $W_k \ge 1$ and integer vectors $V_k$) defines manifestly positive-semidefinite integer block matrices $Z_{\mathrm{int}} = \sum_k W_k V_k V_k^\top$. Exact zero-float evaluation across all $357{,}491$ flags (\path{verifiers/verify_bip_m8.py} with overflow-checked \path{verifiers/exact_bip_m8_eval.c} and pure-Python arbitrary-precision cross-checks on $257$ flags including all five partition argmins) yields the exact clipped lower bound $\gamma_8(0) = 22{,}980{,}205{,}177{,}390{,}852{,}913 / 24{,}000{,}000{,}000{,}000{,}000{,}000$ with uniform finite error $-O(n^{-1})$.
+For Part~(a), the converged certificate \path{certificates/bip_m8_pure_v2_cert.json.gz} ($220\text{ KB}$, $8$ order-$7$ and $481$ order-$8$ rank-$1$ cuts at scales $(S_W, S_V, S_Y) = (10^6, 3\cdot 10^5, 10^8)$ with strict positive integer weights $W_k \ge 1$ and integer vectors $V_k$) defines manifestly positive-semidefinite integer block matrices $Z_{\mathrm{int}} = \sum_k W_k V_k V_k^\top$. Using the standalone pure-Python script \path{verifiers/verify_bip_m8_v2_pure_python.py} ($100\%$ CPython standard-library arbitrary-precision integers; zero NumPy, zero custom C evaluator, zero floating-point operations, zero divisions, and zero \texttt{assert}s), we verify all $8$ pinned SHA-256 digests, check \texttt{part\_id} and \texttt{c22 == chi4.bit\_count()} across all $357{,}491$ raw flag structs, evaluate all $225{,}259$ bipartite order-$7$ entries and all $912{,}266{,}546$ active order-$8$ entries (enforcing strict upper-triangular bounds $0 \le r \le c < k$), and certify the exact clipped rational lower bound
+\[
+  \gamma_8^{\mathrm{v2}}(0) = \frac{110{,}372{,}242{,}306{,}411{,}920{,}313}{115{,}200{,}000{,}000{,}000{,}000{,}000} > 0.958092381132
+\]
+with uniform finite error $-O(n^{-1})$.
 
-For Part~(b), the audited $m = 7$ certificate \path{certificates/merged7.json} uses exclusively constraint column $r = 1$ with exact multiplier $\mathrm{MZ}_1 = 194{,}905{,}017 / 125{,}000{,}000{,}000 > 0$ and clipped upstream bound $b_7 = 756{,}590{,}780{,}652{,}748{,}747 / 787{,}320{,}000{,}000{,}000{,}000$, yielding for every good drawing $D_n$ of $K_{n,n,n}$ the finite inequality
+For Part~(b), the $m = 7$ certificate \path{certificates/pure_m8_v3_09563.json} uses exclusively constraint column $r = 1$ with exact multiplier $\mathrm{MZ}_1 = 499{,}062{,}429 / 10^{12} > 0$ and clipped upstream $+G_1$ value $b_7 = 755{,}973{,}995{,}461{,}043{,}143 / 787{,}320{,}000{,}000{,}000{,}000$, yielding
 \[
-  \frac{\crnum(D_n)}{A(n,n,n)} \ge b_7 + \mathrm{MZ}_1\,\E\big[G_1(D_n)\big] - O(n^{-1}),
+  \frac{\crnum(D_n)}{A(n,n,n)} \ge b_7 + \mathrm{MZ}_1\,\E\big[G_1(D_n)\big] - O(n^{-1}).
 \]
-where on a $7$-flag of color partition $t = (t_0,t_1,t_2)$ with $x = c_{22}$ and $y = c_{211}$, $G_1 = 6\{4(2x+y) - L(t)\}$ and $L(t) := \sum_{i=0}^{2}\binom{t_i}{2}\binom{7-t_i}{2}$. For each color class $A$ of $D_n$, retain the edges between $A$ and the union $B \cup C$ of the other two classes, forming a good drawing $D_A$ of $K_{n,2n}$. Selecting a uniformly random $n$-subset $T \subset B \cup C$ yields a good drawing $D_A[A,T]$ of $K_{n,n}$ in which each crossing of $D_A$ survives with probability $q_n := \binom{n}{2}/\binom{2n}{2}$. Applying Part~(a) gives $q_n \crnum(D_A) = \E_T[\crnum(D_A[A,T])] \ge \gamma_8(0) Z(n,n) - O(n^3)$, and since $q_n^{-1} Z(n,n) = Z(n,2n) + O(n^3)$ we obtain $\crnum(D_A)/Z(n,2n) \ge \gamma_8(0) - O(n^{-1})$. Letting $R_n := \frac{1}{3}\sum_A \crnum(D_A)/Z(n,2n)$ be the average merged-side ratio, each two-part crossing lies in two merged-side drawings and each three-part crossing lies in one; with survival factor $\binom{3n-4}{3}/\binom{3n}{7}$ and $\E[L(t)] = \frac{280}{9} + O(n^{-1})$, we have
+For each color class $A$ of $D_n$, retaining the edges between $A$ and $B \cup C$ yields a good drawing $D_A$ of $K_{n,2n}$. Selecting a uniformly random $n$-subset $T \subset B \cup C$ yields a good drawing $D_A[A,T]$ of $K_{n,n}$ in which each crossing of $D_A$ survives with probability $q_n := \binom{n}{2}/\binom{2n}{2}$. Applying Part~(a) gives $q_n \crnum(D_A) = \E_T[\crnum(D_A[A,T])] \ge \gamma_8^{\mathrm{v2}}(0) Z(n,n) - O(n^3)$, and since $q_n^{-1} Z(n,n) = Z(n,2n) + O(n^3)$ we obtain $\crnum(D_A)/Z(n,2n) \ge \gamma_8^{\mathrm{v2}}(0) - O(n^{-1})$. Averaging over all three merged-side subdrawings gives
 \[
-  \E\big[G_1(D_n)\big] = \frac{560}{3}(R_n - 1) + O(n^{-1}) \ge -\frac{560}{3}\big(1 - \gamma_8(0)\big) - O(n^{-1}).
+  \E\big[G_1(D_n)\big] = \frac{560}{3}(R_n - 1) + O(n^{-1}) \ge -\frac{560}{3}\big(1 - \gamma_8^{\mathrm{v2}}(0)\big) - O(n^{-1}).
 \]
-Substituting into the finite inequality above and taking $\liminf_{n\to\infty}$ yields $b_7 - \mathrm{MZ}_1 \cdot \frac{560}{3}(1 - \gamma_8(0)) = 233{,}391{,}754{,}239{,}110{,}487{,}807{,}911{,}172{,}051{,}989 / 246{,}037{,}500{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000$.
+Substituting into the finite inequality above and taking $\liminf_{n\to\infty}$ yields
+\[
+  b_7 - \mathrm{MZ}_1 \cdot \frac{560}{3}\big(1 - \gamma_8^{\mathrm{v2}}(0)\big)
+  = \frac{3{,}011{,}601{,}056{,}132{,}682{,}941{,}138{,}075{,}004{,}073{,}531}{3{,}149{,}280{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000} > 0.9562824061.
+\]
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:bip-m8-stab} and Corollary~\ref{cor:zar-5pct}]
 Exact zero-float verification of \path{certificates/bip_m8_c08_cert.json.gz} ($c = 4/5$, $157.4\text{ KB}$) and \path{certificates/bip_m8_c12_cert.json.gz} ($c = 6/5$, $157.8\text{ KB}$) establishes $\crnum(D)/Z(k,k) - c\,V_{\mathrm{avg}}(D) \ge \gamma_8(c) - C/k$ uniformly for all good drawings $D$ of $K_{k,k}$ ($k \ge 8$). Now let $D$ be any good drawing of $K_{m,N}$ with bipartition $(X,Y)$ ($m,N \ge k \ge 8$), and choose uniformly random independent $k$-subsets $A \subset X$, $B \subset Y$.
 \begin{enumerate}
-  \item Set $q(t) := \binom{t}{2}/(\lfloor t/2\rfloor \lfloor(t-1)/2\rfloor)$ for $t \ge 4$. Since $q(2r) = 2 + \frac{1}{r-1}$ and $q(2r+1) = 2 + \frac{1}{r}$, $q(t) > 2$ is nonincreasing for $t \ge 4$ (with $q(8) = 7/3$, hence $\crnum(D)/Z(m,N) \le q(m)q(N) \le 49/9$), and for all $k \ge 8$,
+  \item Set $q(t) := \binom{t}{2}/(\lfloor t/2\rfloor \lfloor(t-1)/2\rfloor)$ for $t \ge 4$. Since $q(2r) = 2 + \frac{1}{r-1}$ and $q(2r+1) = 2 + \frac{1}{r}$, $q(t) > 2$ is nonincreasing for $t \ge 4$, and for all $k \ge 8$,
   \[
     q(k)^2 - 4 \le \left(2 + \frac{2}{k-2}\right)^2 - 4 = \frac{8}{k-2} + \frac{4}{(k-2)^2} \le \frac{104}{9k} < \frac{12}{k}.
   \]
@@ -383,7 +423,103 @@ Exact zero-float verification of \path{certificates/bip_m8_c08_cert.json.gz} ($c
   \]
   \item Every $(3,2)$ and $(2,3)$ subgraph survives in $D[A,B]$ with uniform probability $\binom{k}{3}\binom{k}{2}/(\binom{m}{3}\binom{N}{2})$ (resp.\ $\binom{k}{2}\binom{k}{3}/(\binom{m}{2}\binom{N}{3})$), so $\E_{A,B}[V_{\mathrm{avg}}(D[A,B])] = V_{\mathrm{avg}}(D)$ identically (zero error).
 \end{enumerate}
-Taking expectations yields $\crnum(D)/Z(m,N) - c\,V_{\mathrm{avg}}(D) \ge \gamma_8(c) - (C+12)/k$. Finally, for $c = 6/5 > 0$ and bounded $V_{\mathrm{avg}}$, rearranging as $\crnum(D_{m,N})/Z(m,N) \ge \gamma_8(6/5) + \frac{6}{5}V_{\mathrm{avg}}(D_{m,N}) - o(1)$ and taking $\liminf$ yields Corollary~\ref{cor:zar-5pct}.
+Taking expectations yields $\crnum(D)/Z(m,N) - c\,V_{\mathrm{avg}}(D) \ge \gamma_8(c) - (C+12)/k$. Rearranging at $c = 6/5$ and taking $\liminf$ yields Corollary~\ref{cor:zar-5pct}.
+\end{proof}
+
+%=============================================================================
+\section{Exact Two-Color Bipartite Stability Barrier (Theorem~\ref{thm:tet4-oct6})}
+\label{sec:tet4-oct6}
+%=============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:tet4-oct6}]
+First recall the exact relation between the distinct-pair rotation-coherence densities $V_X(D), V_Y(D)$ of Section~\ref{sec:intro} and the squared-average orientation densities $Q_X(D), Q_Y(D)$ on any good drawing $D$ of $K_{m,N}$ with parts $(X,Y)$ ($|X| = m \ge 3$, $|Y| = N \ge 3$). Writing $S(T) := \sum_{y \in Y} \chi_y(T)$ for $T \in \binom{X}{3}$ and $S'(T') := \sum_{x \in X} \chi_x(T')$ for $T' \in \binom{Y}{3}$ (where $\chi_v(u_1, u_2, u_3) \in \{+1,-1\}$ is the cyclic orientation of $(u_1, u_2, u_3)$ around $v$), the identity $\sum_{\{y_1, y_2\} \in \binom{Y}{2}} \chi_{y_1}(T)\chi_{y_2}(T) = \frac{1}{2}(S(T)^2 - N)$ and its symmetric counterpart give
+\[
+  V_X(D) = \frac{N\,Q_X(D) - 1}{N - 1},
+  \qquad
+  V_Y(D) = \frac{m\,Q_Y(D) - 1}{m - 1},
+\]
+where $Q_X(D) := \binom{m}{3}^{-1}\sum_{T \in \binom{X}{3}} (S(T)/N)^2$ and $Q_Y(D) := \binom{N}{3}^{-1}\sum_{T' \in \binom{Y}{3}} (S'(T')/m)^2$.
+
+Consider the base $10$-point configuration $\mathrm{Tet}(4) + \mathrm{Oct}(6)$ on $S^2$ obtained by applying explicit tiny integer perturbations to the four tetrahedral rays $X_0 = \{x_0, x_1, x_2, x_3\}$ near $\{(1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)\}$ and the six octahedral rays $Y_0 = \{y_0, \dots, y_5\}$ near $\{(\pm 1,0,0), (0,\pm 1,0), (0,0,\pm 1)\}$ (grouped into the three near-antipodal pairs $\{0,1\}, \{2,3\}, \{4,5\}$), equipped with explicit integer tangent directions $u_j \in T_{x_j}S^2$ ($j \in \{0,1,2,3\}$) and $v_i \in T_{y_i}S^2$ ($i \in \{0,\dots,5\}$), with every edge drawn as the unique minor spherical great-circle arc. Direct exact integer 3D determinant verification in Section~1 of \path{verifiers/verify_tet4_oct6_exact_stability_barrier.py} certifies all of the following base properties:
+\begin{itemize}
+  \item \emph{Strict general position:} all $\binom{10}{3} = 120$ triples in $X_0 \cup Y_0$ satisfy $\det_3 \ne 0$, zero pairs are antipodal, and all $\binom{4}{2}\binom{6}{2} = 90$ base $K_{2,2}$ crossing predicates are strictly non-degenerate;
+  \item \emph{Base crossing matrix:} $\crnum(X_0, Y_0) = 12 = Z(4,6)$, with each of the $3$ near-antipodal pairs $\{0,1\}, \{2,3\}, \{4,5\}$ in $Y_0$ contributing $0$ crossings against $X_0$ and each of the $12$ non-antipodal pairs contributing exactly $1$ crossing;
+  \item \emph{Base orientations:} for every $T \in \binom{X_0}{3}$ and every near-antipodal pair $\{2r, 2r+1\}$ of $Y_0$, $\chi_{y_{2r}}(T) = -\chi_{y_{2r+1}}(T)$ (giving $Q_X = 0$, $V_X = -\frac{1}{5}$); out of the $\binom{6}{3} = 20$ triples in $Y_0$, the $12$ triples containing a near-antipodal pair have $S'(T') = 0$, while the $8$ transversal triples picking one vertex from each of $\{0,1\}, \{2,3\}, \{4,5\}$ have $|S'(T')| = 2$ (giving $Q_Y = \frac{1}{10}$, $V_Y = -\frac{1}{5}$);
+  \item \emph{Condition~A ($Y$-tangent balance):} for every $i \in \{0,\dots,5\}$, the great circle $\Gamma_i$ through $y_i$ in direction $v_i$ satisfies $\det_3(x_j, y_i, v_i) \ne 0$ for all $j \in \{0,1,2,3\}$ and splits $X_0$ into \emph{exactly $2$ vertices in each open hemisphere} $\Gamma_i^+, \Gamma_i^-$ ($\sum_{j=0}^{3}\operatorname{sgn}\det_3(x_j, y_i, v_i) = 0$);
+  \item \emph{Condition~B ($X$-tangent balance):} for every $j \in \{0,1,2,3\}$ and every near-antipodal pair $r \in \{0,1,2\}$, the great circle $\Lambda_j$ through $x_j$ in direction $u_j$ satisfies $\det_3(y_{2r}, x_j, u_j)$ and $\det_3(y_{2r+1}, x_j, u_j)$ nonzero of \emph{opposite signs}.
+\end{itemize}
+
+Now fix arbitrary positive integers $(t; a, b, c)$ with $M := a + b + c$, $m := 4t$, $N := 2M$, and cluster sizes $(s_0, \dots, s_5) := (a, a, b, b, c, c)$. Choose $\delta > 0$ sufficiently small (depending on $t, a, b, c$ and the base configuration) and place:
+\begin{itemize}
+  \item the $t$ clones $A_j = \{x_{j,1}, \dots, x_{j,t}\}$ of each $x_j \in X_0$ in order along a $\delta$-short arc $x_j + k\delta u_j + O(\delta^2)$ (rescaled to $S^2$, with tiny generic $O(\delta^3)$ bend avoiding coplanarities and antipodalities);
+  \item the $s_i$ clones $C_i = \{y_{i,1}, \dots, y_{i,s_i}\}$ of each $y_i \in Y_0$ in order along a $\delta$-short arc $y_i + k\delta v_i + O(\delta^2)$ (rescaled to $S^2$, with tiny generic $O(\delta^3)$ bend).
+\end{itemize}
+Let $D(t; a, b, c)$ be the resulting minor-geodesic drawing of $K_{4t, 2M}$ on $S^2$. Because $\delta$ is sufficiently small, every open-hemisphere separation and non-zero base determinant is preserved uniformly across all clones, yielding exact all-$(t, a, b, c)$ proofs of both $\crnum = Z(4t, 2M)$ and the exact finite coherence formulas:
+
+\smallskip
+\noindent\textbf{Exact crossing count $\crnum(D(t;a,b,c)) = Z(4t, 2M)$.}
+We partition all $\binom{4t}{2}\binom{2M}{2}$ pairs $\{x, x'\} \in \binom{X}{2}$, $\{y, y'\} \in \binom{Y}{2}$ into four exhaustive cases:
+\begin{enumerate}
+  \item \emph{Distinct $X$-clusters ($A_{j_1}, A_{j_2}$) and distinct $Y$-clusters ($C_{i_1}, C_{i_2}$):} By strict non-degeneracy of the base $K_{2,2}$ crossing predicates, for small $\delta > 0$ the crossing indicator equals that of $\{x_{j_1}, x_{j_2}\} \times \{y_{i_1}, y_{i_2}\}$. Summing over all $6$ distinct $X$-cluster pairs ($t^2$ pairs each) and the $12$ non-antipodal base $Y$-pairs (each crossing once on $X_0$; total $4(ab + bc + ca)$ pairs, with antipodal pairs contributing $0$) yields $4t^2(ab + bc + ca)$ crossings.
+  \item \emph{Distinct $X$-clusters ($A_{j_1}, A_{j_2}$) and same $Y$-cluster ($y_{i,p}, y_{i,q} \in C_i$, $p < q$):} If $x_{j_1}, x_{j_2}$ lie in opposite open hemispheres of $\Gamma_i$, then the minor arcs to $x_{j_1}$ lie in $\Gamma_i^+$ while those to $x_{j_2}$ lie in $\Gamma_i^-$ (apart from their endpoints near $\Gamma_i$), giving $0$ crossings. If $x_{j_1}, x_{j_2}$ lie in the same open hemisphere $\Gamma_i^+$, then $\Gamma_i^+$ is geodesically convex and $\det_3(x_{j_1}, x_{j_2}, y_i) \ne 0$, so in central projection of a small collar of $\Gamma_i^+$ to $\R^2$, $\{x_{j_1}, x_{j_2}\}$ lies strictly on one side of line $\overline{y_{i,p}y_{i,q}}$ while $\{y_{i,p}, y_{i,q}\}$ lies strictly on one side of line $\overline{x_{j_1}x_{j_2}}$; thus the four points are in strict convex position with $\{y_{i,p}, y_{i,q}\}$ consecutive, giving exactly $1$ crossing. By Condition~A, $\Gamma_i$ splits $X_0$ $2$--$2$, yielding $\binom{2}{2} + \binom{2}{2} = 2$ same-hemisphere pairs $\{j_1, j_2\}$ per cluster $C_i$. Across all $2\binom{a}{2} + 2\binom{b}{2} + 2\binom{c}{2} = a(a-1) + b(b-1) + c(c-1)$ same-$Y$-cluster pairs, this yields $2t^2\bigl(a(a-1) + b(b-1) + c(c-1)\bigr)$ crossings.
+  \item \emph{Same $X$-cluster ($x_{j,p}, x_{j,q} \in A_j$, $p < q$) and distinct $Y$-clusters ($C_{i_1}, C_{i_2}$):} Symmetrically around $\Lambda_j$, opposite-hemisphere pairs contribute $0$ crossings while same-hemisphere pairs contribute $1$ crossing (using $\det_3(y_{i_1}, y_{i_2}, x_j) \ne 0$ and the fact that $\Lambda_j$ separates every near-antipodal pair by Condition~B).
+  \item \emph{Same $X$-cluster ($x_{j,p}, x_{j,q} \in A_j$) and same $Y$-cluster ($y_{i,r}, y_{i,s} \in C_i$):} Since $x_j$ and $y_i$ are non-antipodal, the four points lie in a single open hemisphere centered at the midpoint of arc $x_j y_i$. By Conditions~A and~B ($\det_3(x_j, y_i, v_i) \ne 0$ and $\det_3(y_i, x_j, u_j) \ne 0$), in central projection to $\R^2$ the two short segments $[x_{j,p}, x_{j,q}]$ and $[y_{i,r}, y_{i,s}]$ each lie strictly on one side of the other's line, placing all four points in strict convex position with $\{x_{j,p}, x_{j,q}\}$ and $\{y_{i,r}, y_{i,s}\}$ consecutive — hence exactly $1$ crossing.
+\end{enumerate}
+Combining Cases~3 and~4: by Condition~B, $\Lambda_j$ splits the $2M$ vertices of $Y$ into exactly $M$ vertices in $\Lambda_j^+$ and $M$ in $\Lambda_j^-$, so every same-$X$-cluster pair ($4\binom{t}{2} = 2t(t-1)$ pairs) crosses precisely on the $\binom{M}{2} + \binom{M}{2} = M(M-1)$ same-hemisphere pairs of $Y$, giving $2t(t-1)M(M-1)$ crossings. Expanding identically in $\Z[t, a, b, c]$ (verified symbolically in Section~3 of \path{verify_tet4_oct6_exact_stability_barrier.py} and directly on $6$ finite 3D integer blowups up to $K_{12,12}$ in Section~2):
+\begin{align*}
+  \crnum\bigl(D(t; a, b, c)\bigr)
+  &= 4t^2(ab + bc + ca) + 2t^2\bigl(a(a-1) + b(b-1) + c(c-1)\bigr) + 2t(t-1)M(M-1) \\
+  &= 2t^2\bigl((a + b + c)^2 - (a + b + c)\bigr) + 2t(t-1)M(M-1) \\
+  &= 2t(2t - 1)M(M - 1) = Z(4t, 2M).
+\end{align*}
+
+\smallskip
+\noindent\textbf{Exact finite coherence $V_X, V_Y$ and exact cancellation of all cluster collisions.}
+For small $\delta > 0$, observe the following elementary majority-sign lemma for any point $z$ outside the tangent great circle of a cluster $B$ (with base vertex $b$ and tangent direction $w$):
+\begin{itemize}
+  \item \emph{Two-in-cluster ($b_p, b_q \in B$ with $p < q$, and $c$ in any other cluster with base $c_0 \ne b$):} The three cyclic determinants around $z$ are $\det_3(z, b_p, b_q) = (q-p)\delta\det_3(z, b, w) + O(\delta^2)$ (sign $\sigma := \operatorname{sgn}\det_3(z, b, w)$), $\det_3(z, b_q, c) = \det_3(z, b, c_0) + O(\delta)$ (sign $\tau := \operatorname{sgn}\det_3(z, b, c_0) \ne 0$, even when $c_0$ is the near-antipodal partner of $b$!), and $\det_3(z, c, b_p) = -\det_3(z, b, c_0) + O(\delta)$ (sign $-\tau$). Since $\{+\tau, -\tau\}$ contributes one $+1$ and one $-1$, the majority sign of $(\sigma, +\tau, -\tau)$ is identically $\sigma = \operatorname{sgn}\det_3(z, b, w)$.
+  \item \emph{Three-in-cluster ($b_p, b_q, b_r \in B$ with $p < q < r$):} The three cyclic determinants are $(q-p)\delta\det_3(z, b, w) + O(\delta^2)$, $(r-q)\delta\det_3(z, b, w) + O(\delta^2)$, and $-(r-p)\delta\det_3(z, b, w) + O(\delta^2)$, with signs $(\sigma, \sigma, -\sigma)$, whose majority sign is again identically $\sigma = \operatorname{sgn}\det_3(z, b, w)$.
+\end{itemize}
+Applying this lemma to every triple $T \in \binom{X}{3}$:
+\begin{itemize}
+  \item If $T$ meets $3$ distinct clusters $A_{j_1}, A_{j_2}, A_{j_3}$, then $\chi_y(T) = \chi_{y_i}(x_{j_1}, x_{j_2}, x_{j_3})$ for $y \in C_i$, which cancels within every equal-sized near-antipodal pair $(C_{2r}, C_{2r+1})$ to give $S(T) = 0$.
+  \item If $T$ has $2$ or $3$ vertices in a single cluster $A_j$, then $\chi_y(T) = \operatorname{sgn}\det_3(y_i, x_j, u_j)$ for all $y \in C_i$; by Condition~B, opposite clusters $(C_{2r}, C_{2r+1})$ again have equal sizes $s_r$ and opposite signs, giving $S(T) = 0$.
+\end{itemize}
+Hence $Q_X(D(t;a,b,c)) = 0$ and $V_X(D(t;a,b,c)) = -\frac{1}{2M - 1}$ \emph{identically} for all $t, a, b, c \ge 1$.
+
+Symmetrically, applying the majority-sign lemma to every triple $T' \in \binom{Y}{3}$:
+\begin{itemize}
+  \item If $T'$ has $2$ or $3$ vertices in a single cluster $C_i$ (including when the third vertex lies in the near-antipodal cluster of $C_i$), then $\chi_x(T') = \operatorname{sgn}\det_3(x_j, y_i, v_i)$ for all $x \in A_j$; by Condition~A, $S'(T') = t \sum_{j=0}^{3} \operatorname{sgn}\det_3(x_j, y_i, v_i) = t(2 - 2) = 0$ identically!
+  \item If $T'$ meets $3$ distinct clusters containing a near-antipodal pair, then $S'(T') = 0$ by the base orientation count.
+  \item The only non-zero triples $T' \in \binom{Y}{3}$ are the $8abc$ transversal triples picking one vertex from each of $C_0 \cup C_1$, $C_2 \cup C_3$, $C_4 \cup C_5$, each satisfying $|S'(T')| = 2t$ and hence $(S'(T')/(4t))^2 = \frac{1}{4}$.
+\end{itemize}
+Therefore, with \emph{zero} cluster-collision error at every finite $(t; a, b, c)$,
+\[
+  Q_Y\bigl(D(t; a, b, c)\bigr) = \frac{8abc \cdot \frac{1}{4}}{\binom{2M}{3}} = \frac{2abc}{\binom{2M}{3}},
+  \qquad
+  V_Y\bigl(D(t; a, b, c)\bigr) = \frac{4t\,Q_Y\bigl(D(t; a, b, c)\bigr) - 1}{4t - 1},
+\]
+proving Part~(1) in full (and verified identically across all $6$ finite 3D blowups in Section~2 of \path{verify_tet4_oct6_exact_stability_barrier.py}).
+
+\smallskip
+\noindent\textbf{Asymptotic limit and stability refutation.}
+Passing to the limit $(a, b, c)/M \to (p, q, r) \in \Delta_2$ with $M \to \infty$ and $t \to \infty$, we immediately obtain $R(p, q, r) = (p + q + r)^2 = 1$, $V_X(p, q, r) = \lim (-1/(2M-1)) = 0$, and
+\begin{align*}
+  V_Y(p, q, r)
+  &= \lim \frac{4t\,Q_Y - 1}{4t - 1}
+   = \lim \frac{12\,abc}{2M(2M-1)(2M-2)}
+   = \frac{3}{2}\,pqr, \\
+  V_{\mathrm{avg}}(p, q, r)
+  &= \frac{1}{2}\big(V_X(p, q, r) + V_Y(p, q, r)\big)
+   = \frac{3}{4}\,pqr.
+\end{align*}
+Finally, the exact algebraic sum-of-squares identity
+\[
+  2\big((p + q + r)^3 - 27 pqr\big)
+  = (p + q + r)\big((p - q)^2 + (q - r)^2 + (r - p)^2\big)
+    + 6\big(p(q - r)^2 + q(r - p)^2 + r(p - q)^2\big) \ge 0
+\]
+proves $pqr \le \frac{1}{27}$ on $\Delta_2$, hence $V_{\mathrm{avg}}(p, q, r) \in [0, \frac{1}{36}]$ with maximum $\frac{1}{36} \approx 0.027778$ at $p = q = r = \frac{1}{3}$. Evaluating at any interior point refutes $R(K_{n,n}) \ge 1 + c_{\mathrm{bip}} V_{\mathrm{avg}}$ for every $c_{\mathrm{bip}} > 0$; in particular, the explicit rational witnesses $(p, q, r) = (\frac{3}{5}, \frac{1}{5}, \frac{1}{5})$ ($V_{\mathrm{avg}} = \frac{9}{500} = 0.018$) and $(\frac{61}{100}, \frac{19}{100}, \frac{20}{100})$ ($V_{\mathrm{avg}} = \frac{17385}{1000000} = 0.017385$) dominate the $K_{n,2n}$ marginal coherence ($V_{\mathrm{avg}} \approx 0.017042$) of the $m = 7$ $+G_1$ primal optimum at $R = 1$.
 \end{proof}
 
 %=============================================================================
@@ -392,23 +528,20 @@ Taking expectations yields $\crnum(D)/Z(m,N) - c\,V_{\mathrm{avg}}(D) \ge \gamma
 %=============================================================================
 
 \subsection{Reproducing all computations from scratch}
-Every finite computation in this paper is archived as a self-contained repository ($4.3\text{ MB}$ total, zero external binary downloads) organized into \texttt{paper/}, \texttt{verifiers/}, and \texttt{certificates/}, together with a root master runner \texttt{run\_all\_knnn\_flag.py}, \texttt{README.md}, \texttt{CITATION.cff}, and \texttt{SHA256SUMS}. Executing
+Every finite computation in this paper is archived as a self-contained repository (zero external binary downloads) organized into \texttt{paper/}, \texttt{verifiers/}, and \texttt{certificates/}, together with a root master runner \texttt{run\_all\_knnn\_flag.py}, \texttt{README.md}, \texttt{CITATION.cff}, and \texttt{SHA256SUMS}. Executing
 \begin{verbatim}
     python3 -B -O run_all_knnn_flag.py
 \end{verbatim}
-(add \texttt{--with-m8} to also rebuild and verify all $m = 8$ bipartite tables and certificates of Theorems~\ref{thm:bip-m8-pure}--\ref{thm:bip-m8-stab} and Corollary~\ref{cor:zar-5pct} [note: the temporary $m = 8$ product tables require $\approx 11\text{ GB}$ disk inside the build directory and several minutes of C99 computation; pass \texttt{--m8-tables-dir DIR} to reuse prebuilt $m = 8$ tables], \texttt{--pure-python} for $100\%$ pure-Python \texttt{int} accumulation in \texttt{verify7.py}, or \texttt{--build-dir DIR} to place temporary build files elsewhere) performs all verification stages end-to-end:
+performs all $m = 6$ and $m = 7$ reconstructions from scratch plus exact verification of all \texttt{v2.0.0} and \texttt{v3.0.0} $m = 7$ certificates and the exact symbolic stability barrier of Theorem~\ref{thm:tet4-oct6}. Passing \texttt{--with-m8} additionally builds (or reuses via \texttt{--tables-dir} / \texttt{--m8-tables-dir}) the order-$8$ two-color bipartite tables and verifies both \path{certificates/bip_m8_pure_v2_cert.json.gz} in $100\%$ CPython standard-library arbitrary-precision integer arithmetic (\path{verifiers/verify_bip_m8_v2_pure_python.py}, zero NumPy, zero custom C evaluator, supporting \texttt{--jobs 2}) and the legacy \texttt{v2.0.0} $m = 8$ stability certificates (\path{verifiers/verify_bip_m8.py}). Passing \texttt{--v3-only --tables-dir DIR} verifies all three \texttt{v3.0.0} pure-Python verifiers directly against prebuilt binary tables with zero C compilation and zero NumPy:
 \begin{enumerate}
-  \item Checks all \texttt{SHA256SUMS} cryptographic digests.
-  \item Runs \path{verifiers/enum_m6.py} under \texttt{python3 -B -O -W error}, exhaustively enumerating all $683$ canonical admissible $m = 6$ flags from first principles across all seven tripartite partitions and certifying a $100\%$ $1$-to-$1$ match against \path{certificates/atlas6.json}.
-  \item Runs \path{verifiers/verify_planarizations.py} under \texttt{python3 -B -O -W error}, certifying all $41$ excluded $m = 6$ classes in \path{certificates/excluded6.json} (plus $2$ positive controls).
-  \item Compiles the four portable C99 $m = 7$ builders (\path{enum_m7.c}, \path{build_m7_tier1.c}, \path{build_m7_tier2_blocks.c}, \path{build_m7_tier3_blocks.c}), enumerates all $164{,}909$ $m = 7$ flags from \path{certificates/atlas6.json}, and checks a $100\%$ $1$-to-$1$ match against \path{certificates/atlas7.jsonl.gz}.
-  \item Rebuilds the exact integer Tier-1, Tier-2, and Tier-3 product tables into the build directory and reconstructs all $6$ lifted $m = 6$ integer tables from scratch in pure Python \texttt{int} via \path{verifiers/products6.py}.
-  \item Runs \path{verifiers/verify7.py} under \texttt{python3 -B -O -W error} on \path{certificates/pure7.json} and \path{certificates/merged7.json}, checking exact rational agreement with \path{certificates/expected.json}.
-  \item \textup{(With \texttt{--with-m8}:)} On a GCC/Clang-compatible POSIX environment supporting \texttt{pthread}, \texttt{\_\_int128}, \texttt{\_\_builtin\_\{mul,add\}\_overflow}, little-endian native struct layouts, Python $3.10+$, and NumPy, compiles \path{verifiers/exact_bip_m8_eval.c} (\texttt{-O3 -Wall -Wextra -Werror -shared -fPIC}; and if \texttt{--m8-tables-dir} is not given, compiles and runs \path{enum_bip_m8.c}, \path{build_bip_m8_blocks.c}, and \path{build_bip_m8_s2s4.c} to construct all $357{,}491$ two-color $m = 8$ flags and all $36$ order-$8$ PSD block tables), then runs \path{verifiers/verify_bip_m8.py} under \texttt{python3 -B -O -W error} on all three exact rank-$1$ integer certificates (\path{bip_m8_pure_cert.json.gz}, \path{bip_m8_c08_cert.json.gz}, \path{bip_m8_c12_cert.json.gz}), checking $5{,}039$ raw flag records, $257$ independent pure-Python arbitrary-precision accumulators per certificate, and exact agreement with \path{certificates/expected.json}. (Note: exactness applies to all bound arithmetic; printed decimals are floating-point diagnostics, and the C evaluator relies on Clang/GCC two's-complement integer conversions on well-formed binary tables.)
+  \item \textbf{Exact stability barrier} (\path{verifiers/verify_tet4_oct6_exact_stability_barrier.py}): pure CPython stdlib (zero floats, zero divisions, zero \texttt{assert}s), certifying all four sections of Theorem~\ref{thm:tet4-oct6} in $< 1\text{ s}$.
+  \item \textbf{Consolidated $m = 7$ verifier:} pure CPython stdlib (zero floats, zero divisions, zero \texttt{assert}s), verifying SHA-256 digests, all $164{,}909$ $G_1$ column entries, all $6$ reconstructed $m = 6$ lifted blocks, and all three \texttt{v3.0.0} certificates of Theorem~\ref{thm:main-flag} via \path{verifiers/verify_m7_m8_v3_consolidated_09562_09588_09661.py}.
+  \item \textbf{Converged $m = 8$ verifier} (\path{verifiers/verify_bip_m8_v2_pure_python.py}): pure CPython stdlib (zero floats, zero divisions, zero \texttt{assert}s, zero NumPy, zero custom C evaluator), verifying SHA-256 digests of all $8$ inputs, all $357{,}491$ raw $m = 8$ structs, all $888$ bipartite $m = 7$ flags, and all $912{,}266{,}546$ active $m = 8$ entries to certify $\gamma_8^{\mathrm{v2}}(0)$ in Theorem~\ref{thm:bip-m8-pure}(a).
 \end{enumerate}
+The earlier \texttt{v2.0.0} first-principles C99 table builders (\path{enum_m7.c}, \path{build_m7_tier1.c}, \path{build_m7_tier2_blocks.c}, \path{build_m7_tier3_blocks.c}, \path{enum_bip_m8.c}, \path{build_bip_m8_blocks.c}, \path{build_bip_m8_s2s4.c}) and Python enumerators (\path{enum_m6.py}, \path{verify_planarizations.py}, \path{products6.py}) are all preserved intact inside \texttt{verifiers/}.
 
 \subsection{AI-assisted research and refereeing disclosure}
-The $m = 7$ and $m = 8$ cutting-plane SDP optimizations, exact integer certificate extractions, cylindrical obstruction analysis, verification software, and manuscript were developed with substantial assistance from automated AI mathematical reasoning systems. Every computational step is self-contained and directly auditable via \texttt{run\_all\_knnn\_flag.py}. However, \textbf{this manuscript and its verification bundle have not yet been refereed by a human mathematician}. Independent human inspection of both the paper and the verification suite is strongly encouraged.
+The $m = 7$ and $m = 8$ cutting-plane SDP optimizations, exact integer certificate extractions, cylindrical and $\mathrm{Tet}(4) + \text{weighted }\mathrm{Oct}(6)$ obstruction analyses, verification software, and manuscript were developed with substantial assistance from automated AI mathematical reasoning systems (and audited by independent AI referee models). Every computational step is self-contained and directly auditable via \texttt{run\_all\_knnn\_flag.py}. However, \textbf{this manuscript and its verification bundle have not yet been refereed by a human mathematician}. Independent human inspection of both the paper and the verification suite is strongly encouraged.
 
 %=============================================================================
 \begin{thebibliography}{9}
