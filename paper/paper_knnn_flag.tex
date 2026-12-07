@@ -48,7 +48,7 @@ Harborth's conjecture asserts that the general topological crossing number $\crn
   \]
   reducing the remaining asymptotic gap to Harborth's conjecture to $3.388\%$.
 \end{enumerate}
-Second, we establish quantitative order-$8$ bipartite crossing-stability bounds $\crnum(D)/Z(m,N) - c\,V_{\mathrm{avg}}(D) \ge \gamma_8(c) - o(1)$ for all unbalanced $K_{m,N}$ ($\min(m,N)\to\infty$) at $c = 4/5$ ($\gamma_8(4/5) > 0.9499923041$) and $c = 6/5$ ($\gamma_8(6/5) > 0.9405543968$), proving that every sequence of good drawings $D_{m,N}$ with rotation coherence $\liminf V_{\mathrm{avg}}(D_{m,N}) \ge 0.0495380027$ satisfies $\liminf \crnum(D_{m,N})/Z(m,N) \ge 1$ (and $> 1.0005543968$ at $\liminf V_{\mathrm{avg}} \ge 1/20$). Third, we prove two exact structural barriers diagnosing the remaining gap to~$1$: (i)~an explicit sequence of two-sided cylindrical good drawings of $K_{n,n}$ achieving $(s_A, s_B, s, \alpha) \to (\frac{3}{4}, \frac{1}{2}, \frac{5}{8}, \frac{1}{3})$, capping any scalar two-inequality reduction at $\frac{17}{18} \approx 0.9444 < 1$; and (ii)~an explicit continuous family of spherical geodesic good drawings $\mathrm{Tet}(4) + \text{weighted }\mathrm{Oct}(6)$ realizing exact $\crnum(D(t; a, b, c)) = Z(4t, 2M)$ on all finite weighted blowups and limiting densities $(R, V_X, V_Y, V_{\mathrm{avg}}) = (1, 0, \frac{3}{2}pqr, \frac{3}{4}pqr)$ over $(p,q,r) \in \Delta_2$ ($V_{\mathrm{avg}} \le \frac{1}{36}$), refuting every linear bipartite stability inequality $R(K_{n,n}) \ge 1 + c_{\mathrm{bip}} V_{\mathrm{avg}}$ ($c_{\mathrm{bip}} > 0$) and matching the $K_{n,2n}$ marginal coherence of our $m = 7$ $+G_1$ primal optimum. Harborth's conjecture for general $l \ge 3$ remains open. All enumerations, exclusions, exact integer product tables, and exact rational certificates are archived in a self-contained verification bundle.
+Second, we establish quantitative order-$8$ bipartite crossing-stability bounds $\crnum(D)/Z(m,N) - c\,V_{\mathrm{avg}}(D) \ge \gamma_8(c) - o(1)$ for all unbalanced $K_{m,N}$ ($\min(m,N)\to\infty$) at $c = 4/5$ ($\gamma_8(4/5) > 0.9499923041$) and $c = 6/5$ ($\gamma_8(6/5) > 0.9405543968$), proving that every sequence of good drawings $D_{m,N}$ with rotation coherence $\liminf V_{\mathrm{avg}}(D_{m,N}) \ge 0.0495380027$ satisfies $\liminf \crnum(D_{m,N})/Z(m,N) \ge 1$ (and $> 1.0005543968$ at $\liminf V_{\mathrm{avg}} \ge 1/20$). Third, we prove four exact structural barriers diagnosing the remaining gap to~$1$: (i)~an explicit sequence of two-sided cylindrical good drawings of $K_{n,n}$ achieving $(s_A, s_B, s, \alpha) \to (\frac{3}{4}, \frac{1}{2}, \frac{5}{8}, \frac{1}{3})$, capping any scalar two-inequality reduction at $\frac{17}{18} \approx 0.9444 < 1$; (ii)~an explicit continuous family of spherical geodesic good drawings $\mathrm{Tet}(4) + \text{weighted }\mathrm{Oct}(6)$ realizing exact $\crnum(D(t; a, b, c)) = Z(4t, 2M)$ on all finite weighted blowups and limiting densities $(R, V_X, V_Y, V_{\mathrm{avg}}) = (1, 0, \frac{3}{2}pqr, \frac{3}{4}pqr)$ over $(p,q,r) \in \Delta_2$ ($V_{\mathrm{avg}} \le \frac{1}{36}$), refuting every linear bipartite stability inequality $R(K_{n,n}) \ge 1 + c_{\mathrm{bip}} V_{\mathrm{avg}}$ ($c_{\mathrm{bip}} > 0$); (iii)~an explicit spherical geodesic family $D_k^{\mathrm{bip}}$ of $K_{24k, 24k}$ realizing exact $\crnum(D_k^{\mathrm{bip}}) = Z(24k, 24k)$ ($R \equiv 1$) with \emph{both} sides simultaneously coherent ($V_X \to \frac{1}{144} > 0$, $V_Y \to \frac{25}{2304} > 0$), refuting two-sided stability $R \ge 1 + c\min(V_X, V_Y) - o(1)$ and $R \ge 1 + c\,V_X V_Y - o(1)$; and (iv)~an explicit spherical geodesic family $D_k^{\mathrm{tri}}$ of $K_{12k, 12k, 12k}$ realizing exact three-cut Zarankiewicz ($C_A = C_B = C_C = Z(12k, 24k)$) and Harborth's bound ($\crnum = H(12k, 12k, 12k)$) while all three $K_{n,2n}$ cuts simultaneously have positive limiting average coherence ($\lim V_{\mathrm{avg}} = \frac{1}{72} > 0$). Harborth's conjecture for general $l \ge 3$ remains open. All enumerations, exclusions, exact integer product tables, and exact rational certificates are archived in a self-contained verification bundle.
 \end{abstract}
 
 %=============================================================================
@@ -173,6 +173,43 @@ For every quadruple of positive integers $(t; a, b, c)$ with $M := a + b + c$, t
   \]
 \end{enumerate}
 Consequently, no linear stability inequality $\crnum(D)/Z(n,n) \ge 1 + c_{\mathrm{bip}} V_{\mathrm{avg}}(D) - o(1)$ holds for any $c_{\mathrm{bip}} > 0$ on good drawings of $K_{n,n}$ (nor on $K_{n,2n}$); in fact, $R = 1$ is realized continuously across the entire interval $V_{\mathrm{avg}} \in [0, \frac{1}{36}]$, strictly containing the $K_{n,2n}$ marginal coherence ($V_{\mathrm{avg}} \approx 0.017042$) of the $m = 7$ $+G_1$ primal optimum.
+\end{theorem}
+
+Theorem~\ref{thm:tet4-oct6} achieves $R = 1$ with $V_{\mathrm{avg}} > 0$ while keeping one side rigid ($V_X \to 0$). Two natural questions immediately follow: (a)~does a \emph{two-sided} bipartite stability inequality $R(D) \ge 1 + c\min(V_X, V_Y) - o(1)$ or $R(D) \ge 1 + c\,V_X V_Y - o(1)$ survive; and (b)~does simultaneous attainment of $Z(n, 2n)$ on all three $K_{n,2n}$ cuts inside a single good drawing of $K_{n,n,n}$ force rotation-coherence rigidity ($V_{\mathrm{avg}} \to 0$)? Theorems~\ref{thm:twosided-ref} and~\ref{thm:threecut-ref} resolve both negatively.
+
+\begin{theorem}[Exact Refutation of Two-Sided Bipartite Stability]
+\label{thm:twosided-ref}
+For every integer $k \ge 1$, there exists an explicit spherical geodesic good drawing $D_k^{\mathrm{bip}}$ of $K_{24k, 24k}$ on $S^2$ satisfying identically for all $k \ge 1$:
+\begin{enumerate}
+  \item[\textup{(1)}] $\crnum(D_k^{\mathrm{bip}}) = Z(24k, 24k) = 20{,}736\,k^4 - 3{,}456\,k^3 + 144\,k^2$ (hence $R(D_k^{\mathrm{bip}}) \equiv 1$);
+  \item[\textup{(2)}] exact closed-form distinct-pair rotation coherences
+  \[
+    V_X(D_k^{\mathrm{bip}}) = \frac{9{,}216\,k^5}{\binom{24k}{3}\cdot 24k(24k - 1)} - \frac{1}{24k - 1} \xrightarrow[k\to\infty]{} \frac{1}{144} > 0,
+  \]
+  \[
+    V_Y(D_k^{\mathrm{bip}}) = \frac{14{,}400\,k^5}{\binom{24k}{3}\cdot 24k(24k - 1)} - \frac{1}{24k - 1} \xrightarrow[k\to\infty]{} \frac{25}{2{,}304} > 0,
+  \]
+  with sharp finite positivity thresholds $V_X(D_k^{\mathrm{bip}}) > 0 \iff k \ge 6$ and $V_Y(D_k^{\mathrm{bip}}) > 0 \iff k \ge 4$.
+\end{enumerate}
+Consequently, every exact (non-asymptotic) inequality $R(D) \ge 1 + f(V_X(D), V_Y(D))$ with $f > 0$ on $(0, 1]^2$ is false on good drawings of $K_{m,N}$. Moreover, every asymptotic inequality $R(D) \ge 1 + f(V_X(D), V_Y(D)) - o(1)$ where $f$ is lower semicontinuous at $L := (\frac{1}{144}, \frac{25}{2304})$ with $f(L) > 0$ (or bounded below by a positive constant on a neighborhood of $L$) is false on good drawings of $K_{m,N}$---including $R \ge 1 + c\min(V_X, V_Y) - o(1)$ and $R \ge 1 + c\,V_X V_Y - o(1)$ for every $c > 0$. Separately, every limiting density-pair inequality $\liminf R \ge 1 + f(\lim V_X, \lim V_Y)$ with $f(L) > 0$ is false.
+\end{theorem}
+
+\begin{theorem}[Exact Refutation of Tripartite Three-Cut Coherence Rigidity]
+\label{thm:threecut-ref}
+For every integer $k \ge 1$, there exists an explicit spherical geodesic good drawing $D_k^{\mathrm{tri}}$ of $K_{12k, 12k, 12k}$ on $S^2$ with tripartition $(A, B, C)$ and inherited $K_{12k, 24k}$ cut crossing counts $C_A, C_B, C_C$ and $K_{12k, 12k}$ pair crossing counts $X_{AB}, X_{AC}, X_{BC}$ satisfying identically for all $k \ge 1$:
+\begin{enumerate}
+  \item[\textup{(1)}] $C_A = C_B = C_C = Z(12k, 24k) = 5{,}184\,k^4 - 1{,}296\,k^3 + 72\,k^2$, $X_{AB} = X_{AC} = X_{BC} = Z(12k, 12k) = 1{,}296\,k^4 - 432\,k^3 + 36\,k^2$, and $\crnum(D_k^{\mathrm{tri}}) = A(12k, 12k, 12k) = 11{,}664\,k^4 - 2{,}592\,k^3 + 108\,k^2$;
+  \item[\textup{(2)}] exact closed-form distinct-pair cut coherences
+  \[
+    V_X^A = -\frac{1}{24k-1} \to 0, \qquad
+    V_Y^A = \frac{18{,}432\,k^5}{\binom{24k}{3}\cdot 12k(12k-1)} - \frac{1}{12k-1} \to \frac{1}{18},
+  \]
+  \[
+    V_X^B = V_X^C = \frac{2{,}304\,k^5}{\binom{12k}{3}\cdot 24k(24k-1)} - \frac{1}{24k-1} \to \frac{1}{72}, \qquad
+    V_Y^B = V_Y^C = -\frac{1}{12k-1} \to 0.
+  \]
+\end{enumerate}
+Thus every $K_{n,2n}$ cut has strictly positive limiting average coherence ($\frac{1}{36}, \frac{1}{144}, \frac{1}{144}$, while one component per cut tends to~$0$), and the three-cut average converges to $\lim_{k\to\infty} V_{\mathrm{avg}}(D_k^{\mathrm{tri}}) = \frac{1}{72} > 0$, refuting $R_A, R_B, R_C \to 1 \Rightarrow V_{\mathrm{avg}} \to 0$. Moreover, drawings of $K_{n,n,n}$ attaining Harborth's bound $A(n,n,n)$ are asymptotically non-unique in rotation-system density (comparing $D_k^{\mathrm{tri}}$ with Harborth's standard drawing where $V_{\mathrm{avg}} \to 0$): conditional on exact Harborth's conjecture ($\crnum(K_{n,n,n}) = A(n,n,n)$) this implies asymptotic non-uniqueness of exact optimal drawings, and conditional on $\lim_{n\to\infty}\crnum(K_{n,n,n})/A(n,n,n) = 1$ it implies asymptotic non-uniqueness of asymptotically optimal drawing sequences.
 \end{theorem}
 
 %=============================================================================
@@ -522,6 +559,49 @@ Finally, the exact algebraic sum-of-squares identity
 proves $pqr \le \frac{1}{27}$ on $\Delta_2$, hence $V_{\mathrm{avg}}(p, q, r) \in [0, \frac{1}{36}]$ with maximum $\frac{1}{36} \approx 0.027778$ at $p = q = r = \frac{1}{3}$. Evaluating at any interior point refutes $R(K_{n,n}) \ge 1 + c_{\mathrm{bip}} V_{\mathrm{avg}}$ for every $c_{\mathrm{bip}} > 0$; in particular, the explicit rational witnesses $(p, q, r) = (\frac{3}{5}, \frac{1}{5}, \frac{1}{5})$ ($V_{\mathrm{avg}} = \frac{9}{500} = 0.018$) and $(\frac{61}{100}, \frac{19}{100}, \frac{20}{100})$ ($V_{\mathrm{avg}} = \frac{17385}{1000000} = 0.017385$) dominate the $K_{n,2n}$ marginal coherence ($V_{\mathrm{avg}} \approx 0.017042$) of the $m = 7$ $+G_1$ primal optimum at $R = 1$.
 \end{proof}
 
+\subsection{General bisecting-tangent blowups and proofs of Theorems~\ref{thm:twosided-ref} and~\ref{thm:threecut-ref}}
+The same four-case crossing decomposition and majority-sign cluster-collision cancellation generalize cleanly to arbitrary non-antipodal base configurations.
+
+\begin{lemma}[Infinitesimal Bisecting-Tangent Blowup]
+\label{lem:bisect-blowup}
+Let $P = \{p_1, \dots, p_{m_0}\}, Q = \{q_1, \dots, q_{n_0}\} \subset \Z^3 \setminus \{0\}$ have positive integer multiplicities $(m_i), (n_j)$ with even totals $M_{\mathrm{tot}} = 2h_M \ge 4$, $N_{\mathrm{tot}} = 2h_N \ge 4$, and integer tangent vectors $(t_i), (u_j) \subset \Z^3$ satisfying:
+\begin{enumerate}
+  \item[\textup{(GP1)}] $\det_3(a,b,c) \ne 0$ for every triple of distinct vectors in $P \cup Q$;
+  \item[\textup{(GP2)}] every base $4$-tuple $(p_{i_1}, p_{i_2}; q_{j_1}, q_{j_2})$ satisfies strict minor-arc separation with crossing indicator $C_0(i_1, i_2; j_1, j_2) \in \{0, 1\}$;
+  \item[\textup{(BT)}] $\det_3(p_i, t_i, q_j) \ne 0$ and $\det_3(q_j, u_j, p_i) \ne 0$, with $\sum_{\det_3(p_i, t_i, q_j) > 0} n_j = h_N$ ($\forall i$) and $\sum_{\det_3(q_j, u_j, p_i) > 0} m_i = h_M$ ($\forall j$).
+\end{enumerate}
+For each integer $k \ge 1$, place $m_i k$ clones at $p_i + \varepsilon(2r+1-m_i k)t_i + \delta \eta_{i,r}$ ($0 \le r < m_i k$) and $n_j k$ clones at $q_j + \varepsilon(2s+1-n_j k)u_j + \delta \zeta_{j,s}$ ($0 \le s < n_j k$), projected onto $S^2$. Then for each $k \ge 1$ there exists $\varepsilon_0(k) > 0$ such that for all $0 < \varepsilon < \varepsilon_0(k)$ and sufficiently small generic $0 < \delta \ll \varepsilon^2$, the minor-geodesic drawing $D_k$ of $K_{M_{\mathrm{tot}} k, N_{\mathrm{tot}} k}$ is a good drawing satisfying identically:
+\[
+  \crnum(D_k)
+  = k^4 \sum_{\substack{i_1<i_2\\j_1<j_2}} C_0 m_{i_1} m_{i_2} n_{j_1} n_{j_2}
+  + k^2 \sum_i \binom{m_i k}{2} P_X(i)
+  + k^2 \sum_j \binom{n_j k}{2} P_Y(j)
+  + \sum_{i,j} \binom{m_i k}{2}\binom{n_j k}{2},
+\]
+where $P_X(i) = \sum_{j_1<j_2:\, \mathrm{sgn}\det_3(p_i,t_i,q_{j_1}) = \mathrm{sgn}\det_3(p_i,t_i,q_{j_2})} n_{j_1} n_{j_2}$ (and $P_Y(j)$ symmetrically), and
+\begin{align*}
+  V_X(D_k) &= \frac{k^5 \sum_{a<b<c} m_a m_b m_c\, s_{abc}^2}{\binom{M_{\mathrm{tot}} k}{3}\, N_{\mathrm{tot}} k(N_{\mathrm{tot}} k - 1)} - \frac{1}{N_{\mathrm{tot}} k - 1}, \\
+  V_Y(D_k) &= \frac{k^5 \sum_{a<b<c} n_a n_b n_c\, (s'_{abc})^2}{\binom{N_{\mathrm{tot}} k}{3}\, M_{\mathrm{tot}} k(M_{\mathrm{tot}} k - 1)} - \frac{1}{M_{\mathrm{tot}} k - 1},
+\end{align*}
+where $s_{abc} = \sum_j n_j \chi_{q_j}(p_a, p_b, p_c)$ and $s'_{abc} = \sum_i m_i \chi_{p_i}(q_a, q_b, q_c)$.
+\end{lemma}
+\begin{proof}
+Cases~1--4 follow identically to the proof of Theorem~\ref{thm:tet4-oct6}: (GP1)--(GP2) lock all distinct-cluster crossings by continuity; (BT) yields exact open-hemisphere separation for Cases~2--3 and strict transversality for Case~4; and generic $\delta \ll \varepsilon^2$ avoids all coplanar triples and triple crossings. By the majority-sign lemma above, every $2$-in-cluster and $3$-in-cluster triple has cyclic orientation $\mathrm{sgn}\det_3(q_j, p_i, t_i)$ around every opposite vertex $q_j$, whose weighted sum vanishes identically by (BT). For tripartite $D_k^{\mathrm{tri}}$, applying the lemma simultaneously to all three $K_{n,2n}$ cuts and three $K_{n,n}$ pairs with generic $\delta \ll \varepsilon^2$ excludes concurrence of every triple of pairwise vertex-disjoint edges across the entire tripartite graph (including mixed $(AB, AC, BC)$ triples lying in no single cut), yielding global goodness and $\crnum(D_k^{\mathrm{tri}}) = (C_A + C_B + C_C) - (X_{AB} + X_{AC} + X_{BC})$.
+\end{proof}
+
+\begin{proof}[Proofs of Theorems~\ref{thm:twosided-ref} and~\ref{thm:threecut-ref}]
+Both constructions are verified in $100\%$ CPython standard-library arbitrary-precision integer and rational arithmetic (zero floats, zero floating-point division \texttt{/} operators, zero \texttt{assert}s, $72$ explicit \texttt{require} checks) by \path{verifiers/verify_twosided_and_threecut_refutations.py}. Because raw symmetric polyhedral coordinates contain antipodal pairs and coplanar triples, we first apply a deterministic integer micro-perturbation to every raw base point $b$:
+\begin{align*}
+  \widetilde{b}(b, \mathrm{idx}) &:= 10^{12} b + 10^3\,\mu(\mathrm{idx}), \\
+  \mu(\mathrm{idx}) &:= \bigl((-1)^{\mathrm{idx}}(17\,\mathrm{idx}+11),\, (-1)^{\lfloor \mathrm{idx}/2\rfloor}(29\,\mathrm{idx}+23),\, (-1)^{\lfloor \mathrm{idx}/3\rfloor}(43\,\mathrm{idx}+37)\bigr),
+\end{align*}
+and apply Lemma~\ref{lem:bisect-blowup} directly to the resulting perturbed integer base points (whose projections to $S^2$ are certified to satisfy (GP1)--(GP2)--(BT)):
+\begin{itemize}
+  \item \textbf{Theorem~\ref{thm:twosided-ref} (Section~1):} Start from raw base lists $X_{\mathrm{raw}} = T_1 \cup O_2$ with weights $(3^4, 2^6)$ ($M_{\mathrm{tot}} = 24$) and $Y_{\mathrm{raw}} = O_1 \cup T_2$ with weights $(2^6, 3^4)$ ($N_{\mathrm{tot}} = 24$), where $T_1 = \{(1,1,1),$ $(1,-1,-1),$ $(-1,1,-1),$ $(-1,-1,1)\}$, $O_1 = \{\pm e_1, \pm e_2, \pm e_3\}$, $T_2 = \{(1,0,5),$ $(-5,2,-1),$ $(4,-1,2),$ $(0,-1,-5)\}$ (satisfying $\crnum(T_1, T_2) = 4 = Z(4,4)$), and $O_2 = \{\pm(28,-13,-16),$ $\pm(65,-14,73),$ $\pm(-3,4,5)\}$. Form the perturbed integer bases $p_i = \widetilde{b}(X_{\mathrm{raw}}[i], i)$ ($0 \le i < 10$) and $q_j = \widetilde{b}(Y_{\mathrm{raw}}[j], 100 + j)$ ($0 \le j < 10$), paired with integer bisecting tangents \texttt{TANG\_\allowbreak BIP\_\allowbreak X}, \texttt{TANG\_\allowbreak BIP\_\allowbreak Y} (lines~314--323 of the verifier). The verifier certifies (GP1)--(GP2)--(BT) on the perturbed bases, the exact $\Z[k]$ identity $4\crnum(D_k^{\mathrm{bip}}) \equiv 4Z(24k, 24k)$, all $32{,}400/32{,}400$ Case~1 and all Cases~2--4 $2$-clone checks under strict scale separation ($10^{60} p_i + 10^{40}(2r+1-\mathrm{sz})t_i + \mathrm{bend}$), zero $2$-in/$3$-in collision sums, sharp positivity thresholds $k \ge 6$ ($V_X > 0$) and $k \ge 4$ ($V_Y > 0$), and the complete $k = 1$ finite good-drawing audit on $K_{24,24}$ ($\crnum = 17{,}424 = Z(24,24)$, $0$ coplanar triples, $0$ triple crossings, $V_X = -\frac{205}{5819}$, $V_Y = -\frac{178}{5819}$ matching Lemma~\ref{lem:bisect-blowup} identically).
+  \item \textbf{Theorem~\ref{thm:threecut-ref} (Section~2):} Start from raw base lists $A_{\mathrm{raw}} = T_1$ (weights $3^4$), $B_{\mathrm{raw}} = O_1$ (weights $2^6$), and $C_{\mathrm{raw}} = \{\pm(20,1,2),\, \pm(-2,20,1),\, \pm(1,-2,20)\}$ (weights $2^6$). Form the perturbed integer bases $a_i = \widetilde{b}(A_{\mathrm{raw}}[i], i)$ ($0 \le i < 4$), $b_j = \widetilde{b}(B_{\mathrm{raw}}[j], 100 + j)$ ($0 \le j < 6$), and $c_l = \widetilde{b}(C_{\mathrm{raw}}[l], 200 + l)$ ($0 \le l < 6$), paired with simultaneous bisecting tangents \texttt{TANG\_\allowbreak TRI\_\allowbreak A}, \texttt{TANG\_\allowbreak TRI\_\allowbreak B}, \texttt{TANG\_\allowbreak TRI\_\allowbreak C} (lines~325--327 of the verifier). The verifier certifies (GP1)--(GP2)--(BT) on the perturbed bases across all $6$ bipartite subgraphs, all $34{,}416/34{,}416$ Case~1 and all Cases~2--4 $2$-clone checks, all $\Z[k]$ identities ($C_A \equiv C_B \equiv C_C \equiv Z(12k, 24k)$, $X_{AB} \equiv X_{AC} \equiv X_{BC} \equiv Z(12k, 12k)$, $\crnum \equiv A(12k, 12k, 12k)$), zero $2$-in/$3$-in collision sums, exact coherence numerators ($0, 18{,}432, 2{,}304, 0, 2{,}304, 0$), and the complete $k = 1$ tripartite good-drawing audit on $K_{12,12,12}$ ($\crnum = 9{,}180 = A(12,12,12)$, $C_A = C_B = C_C = 3{,}960$, $X_{AB} = X_{AC} = X_{BC} = 900$, $T_A = T_B = T_C = 2{,}160$, $0$ coplanar triples, $0$ triple crossings across all $432$ edges, and exact match of all $6$ finite $k = 1$ coherences to Lemma~\ref{lem:bisect-blowup}).
+\end{itemize}
+\end{proof}
+
 %=============================================================================
 \section{Self-Contained Verification Bundle and Disclosure}
 \label{sec:verification}
@@ -532,11 +612,12 @@ Every finite computation in this paper is archived as a self-contained repositor
 \begin{verbatim}
     python3 -B -O run_all_knnn_flag.py
 \end{verbatim}
-performs all $m = 6$ and $m = 7$ reconstructions from scratch plus exact verification of all \texttt{v2.0.0} and \texttt{v3.0.0} $m = 7$ certificates and the exact symbolic stability barrier of Theorem~\ref{thm:tet4-oct6}. Passing \texttt{--with-m8} additionally builds (or reuses via \texttt{--tables-dir} / \texttt{--m8-tables-dir}) the order-$8$ two-color bipartite tables and verifies both \path{certificates/bip_m8_pure_v2_cert.json.gz} in $100\%$ CPython standard-library arbitrary-precision integer arithmetic (\path{verifiers/verify_bip_m8_v2_pure_python.py}, zero NumPy, zero custom C evaluator, supporting \texttt{--jobs 2}) and the legacy \texttt{v2.0.0} $m = 8$ stability certificates (\path{verifiers/verify_bip_m8.py}). Passing \texttt{--v3-only --tables-dir DIR} verifies all three \texttt{v3.0.0} pure-Python verifiers directly against prebuilt binary tables with zero C compilation and zero NumPy:
+performs all $m = 6$ and $m = 7$ reconstructions from scratch plus exact verification of all \texttt{v2.0.0}, \texttt{v3.0.0}, and \texttt{v3.1.0} $m = 7$ certificates and the exact symbolic stability barriers of Theorems~\ref{thm:tet4-oct6}--\ref{thm:threecut-ref}. Passing \texttt{--with-m8} additionally builds (or reuses via \texttt{--tables-dir} / \texttt{--m8-tables-dir}) the order-$8$ two-color bipartite tables and verifies both \path{certificates/bip_m8_pure_v2_cert.json.gz} in $100\%$ CPython standard-library arbitrary-precision integer arithmetic (\path{verifiers/verify_bip_m8_v2_pure_python.py}, zero NumPy, zero custom C evaluator, supporting \texttt{--jobs 2}) and the legacy \texttt{v2.0.0} $m = 8$ stability certificates (\path{verifiers/verify_bip_m8.py}). Passing \texttt{--v3-only --tables-dir DIR} verifies items~1--3 below directly against prebuilt $m = 7$ binary tables with zero C compilation and zero NumPy, and adding \texttt{--with-m8} runs all four \texttt{v3.1.0} pure-Python verifiers (including the $m = 8$ bipartite floor in item~4):
 \begin{enumerate}
-  \item \textbf{Exact stability barrier} (\path{verifiers/verify_tet4_oct6_exact_stability_barrier.py}): pure CPython stdlib (zero floats, zero divisions, zero \texttt{assert}s), certifying all four sections of Theorem~\ref{thm:tet4-oct6} in $< 1\text{ s}$.
-  \item \textbf{Consolidated $m = 7$ verifier:} pure CPython stdlib (zero floats, zero divisions, zero \texttt{assert}s), verifying SHA-256 digests, all $164{,}909$ $G_1$ column entries, all $6$ reconstructed $m = 6$ lifted blocks, and all three \texttt{v3.0.0} certificates of Theorem~\ref{thm:main-flag} via \path{verifiers/verify_m7_m8_v3_consolidated_09562_09588_09661.py}.
-  \item \textbf{Converged $m = 8$ verifier} (\path{verifiers/verify_bip_m8_v2_pure_python.py}): pure CPython stdlib (zero floats, zero divisions, zero \texttt{assert}s, zero NumPy, zero custom C evaluator), verifying SHA-256 digests of all $8$ inputs, all $357{,}491$ raw $m = 8$ structs, all $888$ bipartite $m = 7$ flags, and all $912{,}266{,}546$ active $m = 8$ entries to certify $\gamma_8^{\mathrm{v2}}(0)$ in Theorem~\ref{thm:bip-m8-pure}(a).
+  \item \textbf{Exact one-sided stability barrier} (\path{verifiers/verify_tet4_oct6_exact_stability_barrier.py}): pure CPython stdlib (zero floats, zero \texttt{/} division operators, zero \texttt{assert}s), certifying all four sections of Theorem~\ref{thm:tet4-oct6} in $< 1\text{ s}$.
+  \item \textbf{Exact two-sided bipartite \& three-cut refutations} (\path{verifiers/verify_twosided_and_threecut_refutations.py}): pure CPython stdlib (zero floats, zero \texttt{/} division operators, zero \texttt{assert}s, $72$ \texttt{require} checks), certifying Theorems~\ref{thm:twosided-ref} and~\ref{thm:threecut-ref} (all $\Z[k]$ identities, $32{,}400 + 34{,}416$ Case~1 $2$-clone checks, zero triple crossings on $K_{24,24}$ and $K_{12,12,12}$, and all $8$ finite $k = 1$ coherences).
+  \item \textbf{Consolidated $m = 7$ verifier:} pure CPython stdlib (zero floats, zero \texttt{/} division operators, zero \texttt{assert}s), verifying SHA-256 digests, all $164{,}909$ $G_1$ column entries, all $6$ reconstructed $m = 6$ lifted blocks, and all three \texttt{v3.0.0} certificates of Theorem~\ref{thm:main-flag} via \path{verifiers/verify_m7_m8_v3_consolidated_09562_09588_09661.py}.
+  \item \textbf{Converged $m = 8$ verifier} (\path{verifiers/verify_bip_m8_v2_pure_python.py}): pure CPython stdlib (zero floats, zero \texttt{/} division operators, zero \texttt{assert}s, zero NumPy, zero custom C evaluator), verifying SHA-256 digests of all $8$ inputs, all $357{,}491$ raw $m = 8$ structs, all $888$ bipartite $m = 7$ flags, and all $912{,}266{,}546$ active $m = 8$ entries to certify $\gamma_8^{\mathrm{v2}}(0)$ in Theorem~\ref{thm:bip-m8-pure}(a).
 \end{enumerate}
 The earlier \texttt{v2.0.0} first-principles C99 table builders (\path{enum_m7.c}, \path{build_m7_tier1.c}, \path{build_m7_tier2_blocks.c}, \path{build_m7_tier3_blocks.c}, \path{enum_bip_m8.c}, \path{build_bip_m8_blocks.c}, \path{build_bip_m8_s2s4.c}) and Python enumerators (\path{enum_m6.py}, \path{verify_planarizations.py}, \path{products6.py}) are all preserved intact inside \texttt{verifiers/}.
 

@@ -1,6 +1,6 @@
 r"""Master standalone verification runner for the Asymptotic Harborth Conjecture
 for K_{n,n,n} via m=7 Tripartite and m=8 Bipartite Topological Flag Algebras
-(v3.0.0, paper/paper_knnn_flag.tex):
+(v3.1.0, paper/paper_knnn_flag.tex):
 
 Consolidated v3.0.0 Exact Rational Lower Bounds (CPython stdlib arbitrary-precision int):
   - Pure Unconditional K_{n,n,n} (zero Zarankiewicz, zero external crossing estimates):
@@ -13,8 +13,10 @@ Consolidated v3.0.0 Exact Rational Lower Bounds (CPython stdlib arbitrary-precis
   - Modulo Global K_{n,2n} Zarankiewicz (+G1, gamma = 1):
       liminf cr(K_{n,n,n}) / A(n,n,n) >= 1521293297646644731 / 1574640000000000000
                                        > 0.9661213341
-  - Exact 2-Color Bipartite Stability Barrier (Tet(4) + weighted Oct(6)):
-      Refutes R(K_{n,n}) >= 1 + c_bip * V_avg for all c_bip > 0 (R = 1, V_X = 0, V_Y = (3/2)pqr, V_avg = (3/4)pqr).
+  - Exact 2-Color Bipartite Stability Barriers & Three-Cut Coherence Refutations:
+      (1) Tet(4) + weighted Oct(6) (Theorem 1.6): R = 1, V_X = 0, V_Y = (3/2)pqr, V_avg = (3/4)pqr <= 1/36.
+      (2) Two-Sided Bipartite Stability Refutation (Theorem 1.7, K_{24k,24k}): R = 1, V_X -> 1/144, V_Y -> 25/2304.
+      (3) Tripartite Three-Cut Coherence Rigidity Refutation (Theorem 1.8, K_{12k,12k,12k}): C_A=C_B=C_C=Z, cr=H, V_avg -> 1/72.
 
 Also preserves 100% of v2.0.0 backward-compatible verification stages (pure7.json, merged7.json,
 bip_m8_pure_cert.json.gz, bip_m8_c08_cert.json.gz, bip_m8_c12_cert.json.gz).
@@ -180,9 +182,9 @@ def has_numpy():
 
 def main():
     ap = argparse.ArgumentParser(
-        description="End-to-end verification for Harborth K_{n,n,n} m=7 & m=8 flag algebras (v3.0.0)."
+        description="End-to-end verification for Harborth K_{n,n,n} m=7 & m=8 flag algebras (v3.1.0)."
     )
-    ap.add_argument("--v3-only", action="store_true", help="Run only the pure-Python v3.0.0 verifiers (requires --tables-dir or prebuilt tables in ..)")
+    ap.add_argument("--v3-only", action="store_true", help="Run only the pure-Python v3.1.0 verifiers (requires --tables-dir or prebuilt tables in ..)")
     ap.add_argument("--tables-dir", default=None, help="Directory with prebuilt m=7 (and optionally m=8) binary tables")
     ap.add_argument("--pure-python", action="store_true", help="Force 100% pure-Python int verification in verify7.py")
     ap.add_argument("--with-m8", action="store_true", help="Also verify exact m=8 2-color bipartite certificates (v3 pure-Python + v2 if numpy present)")
@@ -196,7 +198,7 @@ def main():
 
     t_total = time.time()
     print("=" * 96, flush=True)
-    print("MASTER VERIFICATION SUITE (v3.0.0): Asymptotic Harborth Conjecture for K_{n,n,n} (m=7 & m=8)", flush=True)
+    print("MASTER VERIFICATION SUITE (v3.1.0): Asymptotic Harborth Conjecture for K_{n,n,n} (m=7 & m=8)", flush=True)
     print(f"Python: {sys.version.split()[0]} | Flags: -B -O -W error | Exact integer/rational certification", flush=True)
     print("=" * 96, flush=True)
 
@@ -206,12 +208,12 @@ def main():
     else:
         print("[SHA256SUMS] Not present yet (skipping manifest pre-check).\n", flush=True)
 
-    # Fast pure-Python v3.0.0 mode against prebuilt tables
+    # Fast pure-Python v3.1.0 mode against prebuilt tables
     if args.v3_only:
         tdir = os.path.abspath(args.tables_dir) if args.tables_dir else os.path.dirname(SCRIPT_DIR)
-        n_steps = 3 if args.with_m8 else 2
+        n_steps = 4 if args.with_m8 else 3
 
-        print(f"[1/{n_steps}] Verifying exact symbolic 2-color bipartite stability barrier (Tet(4) + weighted Oct(6)) ...", flush=True)
+        print(f"[1/{n_steps}] Verifying exact symbolic one-sided stability barrier (Tet(4) + weighted Oct(6), Thm 1.6) ...", flush=True)
         t_sb = time.time()
         p_sb = run_cmd(
             [sys.executable, "-B", "-O", "-W", "error", os.path.join(VER_DIR, "verify_tet4_oct6_exact_stability_barrier.py")],
@@ -219,9 +221,19 @@ def main():
         )
         require(not p_sb.stderr.strip(), f"Unexpected stderr in stability barrier verifier: {p_sb.stderr}")
         print(p_sb.stdout.rstrip(), flush=True)
-        print(f"      -> Stability barrier passed in {time.time() - t_sb:.2f}s", flush=True)
+        print(f"      -> One-sided stability barrier passed in {time.time() - t_sb:.2f}s", flush=True)
 
-        print(f"[2/{n_steps}] Verifying consolidated v3.0.0 m=7/m=8 certificates (100% pure Python stdlib) ...", flush=True)
+        print(f"[2/{n_steps}] Verifying exact two-sided bipartite & three-cut refutations (Thms 1.7 & 1.8) ...", flush=True)
+        t_a2 = time.time()
+        p_a2 = run_cmd(
+            [sys.executable, "-B", "-O", "-W", "error", os.path.join(VER_DIR, "verify_twosided_and_threecut_refutations.py")],
+            label="verify_twosided_and_threecut_refutations.py",
+        )
+        require(not p_a2.stderr.strip(), f"Unexpected stderr in two-sided/three-cut verifier: {p_a2.stderr}")
+        print(p_a2.stdout.rstrip(), flush=True)
+        print(f"      -> Two-sided & three-cut refutations passed in {time.time() - t_a2:.2f}s", flush=True)
+
+        print(f"[3/{n_steps}] Verifying consolidated v3.0.0/v3.1.0 m=7/m=8 certificates (100% pure Python stdlib) ...", flush=True)
         t_v3 = time.time()
         p_v3 = run_cmd(
             [
@@ -233,10 +245,10 @@ def main():
         )
         require(not p_v3.stderr.strip(), f"Unexpected stderr in v3 consolidated verifier: {p_v3.stderr}")
         print(p_v3.stdout.rstrip(), flush=True)
-        print(f"      -> Consolidated v3.0.0 checks passed in {time.time() - t_v3:.2f}s", flush=True)
+        print(f"      -> Consolidated v3.0.0/v3.1.0 checks passed in {time.time() - t_v3:.2f}s", flush=True)
 
         if args.with_m8:
-            print(f"[3/{n_steps}] Verifying bip_m8_pure_v2_cert.json.gz (100% pure Python stdlib, jobs={args.jobs}) ...", flush=True)
+            print(f"[4/{n_steps}] Verifying bip_m8_pure_v2_cert.json.gz (100% pure Python stdlib, jobs={args.jobs}) ...", flush=True)
             t_m8 = time.time()
             m8_cmd = [
                 sys.executable, "-B", "-O", "-W", "error",
@@ -250,7 +262,7 @@ def main():
             print(p_m8.stdout.rstrip(), flush=True)
             print(f"      -> Pure-Python m=8 v2 check passed in {time.time() - t_m8:.2f}s", flush=True)
 
-        print(f"\nALL {n_steps}/{n_steps} v3.0.0 PURE-PYTHON STEPS PASSED in {time.time() - t_total:.2f}s!", flush=True)
+        print(f"\nALL {n_steps}/{n_steps} v3.1.0 PURE-PYTHON STEPS PASSED in {time.time() - t_total:.2f}s!", flush=True)
         return
 
     # Full end-to-end reconstruction pipeline (preserving 100% of v2.0.0 + adding v3.0.0 stages)
@@ -276,15 +288,20 @@ def main():
     require(not p1.stderr.strip(), f"Unexpected stderr in verify_planarizations.py: {p1.stderr}")
     print(f"      -> {p1.stdout.strip()} ({time.time() - t1:.2f}s)", flush=True)
 
-    # Step 3: Exact symbolic 2-color bipartite stability barrier (Tet(4) + weighted Oct(6))
-    print(f"[3/{n_stages}] Verifying exact symbolic 2-color bipartite stability barrier (Tet(4) + weighted Oct(6)) ...", flush=True)
+    # Step 3: Exact symbolic stability barriers (Thms 1.6, 1.7, and 1.8)
+    print(f"[3/{n_stages}] Verifying exact symbolic stability barriers & three-cut refutations (Thms 1.6, 1.7, 1.8) ...", flush=True)
     t_sb = time.time()
     p_sb = run_cmd(
         [sys.executable, "-B", "-O", "-W", "error", os.path.join(VER_DIR, "verify_tet4_oct6_exact_stability_barrier.py")],
         label="verify_tet4_oct6_exact_stability_barrier.py",
     )
     require(not p_sb.stderr.strip(), f"Unexpected stderr in stability barrier verifier: {p_sb.stderr}")
-    print(f"      -> PASS: Tet(4) + weighted Oct(6) exact stability barrier verified ({time.time() - t_sb:.2f}s)", flush=True)
+    p_a2 = run_cmd(
+        [sys.executable, "-B", "-O", "-W", "error", os.path.join(VER_DIR, "verify_twosided_and_threecut_refutations.py")],
+        label="verify_twosided_and_threecut_refutations.py",
+    )
+    require(not p_a2.stderr.strip(), f"Unexpected stderr in two-sided/three-cut verifier: {p_a2.stderr}")
+    print(f"      -> PASS: Thms 1.6, 1.7, and 1.8 exact stability barriers verified ({time.time() - t_sb:.2f}s)", flush=True)
 
     # Step 4-5: Either use --tables-dir or compile C99 builders & rebuild m=7 tables from scratch
     cc = None
@@ -447,13 +464,13 @@ def main():
 
     elapsed = time.time() - t_total
     print("=" * 96, flush=True)
-    print(f"ALL {n_stages}/{n_stages} STEPS PASSED in {elapsed:.2f}s! Headline v3.0.0 bounds (paper/paper_knnn_flag.tex):", flush=True)
+    print(f"ALL {n_stages}/{n_stages} STEPS PASSED in {elapsed:.2f}s! Headline v3.1.0 bounds (paper/paper_knnn_flag.tex):", flush=True)
     print("  Pure Unconditional K_{n,n,n} (no Zar, no ext.): >= 3011601056132682941138075004073531/3149280000000000000000000000000000 (> 0.9562824061)", flush=True)
     print("  Via Balogh et al. (0.96936, no Zar):            >= 94369116990137671751/98415000000000000000 (> 0.9588895695)", flush=True)
     print("  Modulo Global K_{n,2n} Zar (+G1, gamma = 1):    >= 1521293297646644731/1574640000000000000 (> 0.9661213341)", flush=True)
     if args.with_m8:
         print("  Pure m=8 bipartite floor gamma_8^v2(0):         >= 110372242306411920313/115200000000000000000 (> 0.958092381132)", flush=True)
-    print("  Exact Stability Barrier (Tet(4)+weighted Oct(6)): R = 1, V_X = 0, V_Y = (3/2)pqr, V_avg = (3/4)pqr <= 1/36", flush=True)
+    print("  Exact Stability Barriers (Thms 1.6--1.8):       One-sided V_avg<=1/36; Two-sided (1/144, 25/2304); Three-cut V_avg=1/72", flush=True)
     print("=" * 96, flush=True)
 
 
