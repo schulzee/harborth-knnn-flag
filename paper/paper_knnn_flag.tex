@@ -28,8 +28,9 @@
 \maketitle
 
 \begin{abstract}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
 Harborth's conjecture asserts that the general topological crossing number $\crnum(K_{l,m,n})$ of the complete tripartite graph equals $A(l,m,n)$, the count achieved by Harborth's six-ray straight-line drawing; for balanced $K_{n,n,n}$, $A(n,n,n) = \frac{9}{16}n^4 + O(n^3)$. Using a complete $m = 7$ tripartite topological flag-algebra relaxation ($164{,}909$ canonical $7$-vertex reduced flags, reconstructed from scratch via the complete $683$-class $m = 6$ atlas and refined by exhaustively excluding $41$ spherically unrealizable $6$-vertex classes) together with a complete $357{,}491$-class order-$8$ two-color bipartite relaxation and exact integer sum-of-squares certificates verified in $100\%$ CPython standard-library arbitrary-precision integer arithmetic (zero floating-point operations, zero NumPy, zero custom C evaluators), we prove three consolidated asymptotic lower bounds for the general topological crossing number $\crnum(K_{n,n,n})$ (distinct from rectilinear bounds $\overline{\crnum}(K_{n,n,n}) \ge \crnum(K_{n,n,n})$):
-\begin{enumerate}
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
   \item[\textup{\textbf{(a)}}] \emph{Pure unconditional bound (zero Zarankiewicz, zero external crossing-number estimates):}
   \[
     \liminf_{n\to\infty}\frac{\crnum(K_{n,n,n})}{A(n,n,n)}
@@ -48,8 +49,13 @@ Harborth's conjecture asserts that the general topological crossing number $\crn
   \]
   reducing the remaining asymptotic gap to Harborth's conjecture to $3.388\%$.
 \end{enumerate}
-Second, we establish quantitative order-$8$ bipartite crossing-stability bounds $\crnum(D)/Z(m,N) - c\,V_{\mathrm{avg}}(D) \ge \gamma_8(c) - o(1)$ for all unbalanced $K_{m,N}$ ($\min(m,N)\to\infty$) at $c = 4/5$ ($\gamma_8(4/5) > 0.9499923041$) and $c = 6/5$ ($\gamma_8(6/5) > 0.9405543968$), proving that every sequence of good drawings $D_{m,N}$ with rotation coherence $\liminf V_{\mathrm{avg}}(D_{m,N}) \ge 0.0495380027$ satisfies $\liminf \crnum(D_{m,N})/Z(m,N) \ge 1$ (and $> 1.0005543968$ at $\liminf V_{\mathrm{avg}} \ge 1/20$). Third, we prove four exact structural barriers diagnosing the remaining gap to~$1$: (i)~an explicit sequence of two-sided cylindrical good drawings of $K_{n,n}$ achieving $(s_A, s_B, s, \alpha) \to (\frac{3}{4}, \frac{1}{2}, \frac{5}{8}, \frac{1}{3})$, capping any scalar two-inequality reduction at $\frac{17}{18} \approx 0.9444 < 1$; (ii)~an explicit continuous family of spherical geodesic good drawings $\mathrm{Tet}(4) + \text{weighted }\mathrm{Oct}(6)$ realizing exact $\crnum(D(t; a, b, c)) = Z(4t, 2M)$ on all finite weighted blowups and limiting densities $(R, V_X, V_Y, V_{\mathrm{avg}}) = (1, 0, \frac{3}{2}pqr, \frac{3}{4}pqr)$ over $(p,q,r) \in \Delta_2$ ($V_{\mathrm{avg}} \le \frac{1}{36}$), refuting every linear bipartite stability inequality $R(K_{n,n}) \ge 1 + c_{\mathrm{bip}} V_{\mathrm{avg}}$ ($c_{\mathrm{bip}} > 0$); (iii)~an explicit spherical geodesic family $D_k^{\mathrm{bip}}$ of $K_{24k, 24k}$ realizing exact $\crnum(D_k^{\mathrm{bip}}) = Z(24k, 24k)$ ($R \equiv 1$) with \emph{both} sides simultaneously coherent ($V_X \to \frac{1}{144} > 0$, $V_Y \to \frac{25}{2304} > 0$), refuting two-sided stability $R \ge 1 + c\min(V_X, V_Y) - o(1)$ and $R \ge 1 + c\,V_X V_Y - o(1)$; and (iv)~an explicit spherical geodesic family $D_k^{\mathrm{tri}}$ of $K_{12k, 12k, 12k}$ realizing exact three-cut Zarankiewicz ($C_A = C_B = C_C = Z(12k, 24k)$) and Harborth's bound ($\crnum = H(12k, 12k, 12k)$) while all three $K_{n,2n}$ cuts simultaneously have positive limiting average coherence ($\lim V_{\mathrm{avg}} = \frac{1}{72} > 0$). Harborth's conjecture for general $l \ge 3$ remains open. All enumerations, exclusions, exact integer product tables, and exact rational certificates are archived in a self-contained verification bundle.
+Second, we establish quantitative order-$8$ bipartite crossing-stability bounds $\crnum(D)/Z(m,N) - c\,V_{\mathrm{avg}}(D) \ge \gamma_8(c) - o(1)$ for all unbalanced $K_{m,N}$ ($\min(m,N)\to\infty$) at $c = 4/5$ ($\gamma_8(4/5) > 0.9499923041$) and $c = 6/5$ ($\gamma_8(6/5) > 0.9405543968$), proving that every sequence of good drawings $D_{m,N}$ with rotation coherence $\liminf V_{\mathrm{avg}}(D_{m,N}) \ge 0.0495380027$ satisfies $\liminf \crnum(D_{m,N})/Z(m,N) \ge 1$ (and $> 1.0005543968$ at $\liminf V_{\mathrm{avg}} \ge 1/20$). Third, we prove four exact structural barriers diagnosing the remaining gap to~$1$: (i)~an explicit sequence of two-sided cylindrical good drawings of $K_{n,n}$ achieving $(s_A, s_B, s, \alpha) \to (\frac{3}{4}, \frac{1}{2}, \frac{5}{8}, \frac{1}{3})$, capping any scalar two-inequality reduction at $\frac{17}{18} \approx 0.9444 < 1$; (ii)~an explicit continuous family of spherical geodesic good drawings $\mathrm{Tet}(4)$ + weighted $\mathrm{Oct}(6)$ realizing exact $\crnum(D(t;\allowbreak a, b, c)) = Z(4t, 2M)$ on all finite weighted blowups and limiting densities $(R, V_X, V_Y, V_{\mathrm{avg}}) = (1, 0, \frac{3}{2}pqr, \frac{3}{4}pqr)$ over $(p,q,r) \in \Delta_2$ ($V_{\mathrm{avg}} \le \frac{1}{36}$), refuting every linear bipartite stability inequality $R(K_{n,n}) \ge 1 + c_{\mathrm{bip}} V_{\mathrm{avg}}$ ($c_{\mathrm{bip}} > 0$); (iii)~an explicit spherical geodesic family $D_k^{\mathrm{bip}}$ of $K_{24k, 24k}$ realizing exact $\crnum(D_k^{\mathrm{bip}}) = Z(24k, 24k)$ ($R \equiv 1$) with \emph{both} sides simultaneously coherent ($V_X \to \frac{1}{144} > 0$, $V_Y \to \frac{25}{2304} > 0$), refuting two-sided stability $R \ge 1 + c\min(V_X, V_Y) - o(1)$ and $R \ge 1 + c\,V_X V_Y - o(1)$; and (iv)~an explicit spherical geodesic family $D_k^{\mathrm{tri}}$ of $K_{12k, 12k, 12k}$ realizing exact three-cut Zarankiewicz ($C_A = C_B = C_C = Z(12k, 24k)$) and Harborth's bound ($\crnum = H(12k, 12k, 12k)$) while all three $K_{n,2n}$ cuts simultaneously have positive limiting average coherence ($\lim V_{\mathrm{avg}} = \frac{1}{72} > 0$). Harborth's conjecture for general $l \ge 3$ remains open. All enumerations, exclusions, exact integer product tables, and exact rational certificates are archived in a self-contained verification bundle.
 \end{abstract}
+
+\medskip
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+\newpage
 
 %=============================================================================
 \section{Introduction}
@@ -224,7 +230,28 @@ Given a good drawing $D$ of $K_{n,n,n}$ with vertex color classes $V_0, V_1, V_2
   \item the cyclic rotation system $\{\pi_v\}_{v \in U}$, where $\pi_v$ gives the cyclic order of edges incident to $v$ in the induced complete tripartite graph on $U$;
   \item the $K_{2,2}$ crossing bitmask $\chi_4 : \binom{U}{4}_{2,2} \to \{0,1\}$, which records for each induced $K_{2,2}$ on $\{a_1, a_2, b_1, b_2\} \subset U$ ($c(a_1) = c(a_2) \ne c(b_1) = c(b_2)$) whether it has a crossing ($1$) or is plane ($0$).
 \end{itemize}
-Two reduced flags are isomorphic if they agree up to a vertex relabeling, a permutation of the three colors $\{0,1,2\}$, and global spherical reflection (reversing all cyclic rotations simultaneously).
+Two reduced flags are isomorphic if they agree up to a vertex relabeling, a permutation of the three colors $\{0,1,2\}$, and global spherical reflection (reversing all cyclic rotations simultaneously). Table~\ref{tab:notation} collects the recurring symbols used throughout the paper.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Quick reference to recurring notation.}
+\label{tab:notation}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.8cm}@{}}
+\toprule
+Symbol & Definition / Meaning \\
+\midrule
+$Z(m,n)$, $A(l,m,n)$ & Zarankiewicz value $z(m)z(n)$ and Harborth's six-ray bound ($\frac{9}{16}n^4 + O(n^3)$ for $K_{n,n,n}$) \\
+$\mathcal{F}_7$, $N_7 = 164{,}909$ & Complete $m=7$ tripartite reduced topological flag relaxation \\
+$c_{2,2}(F)$, $c_{2,1,1}(F)$ & Counts of crossing $K_{2,2}$ and crossing $K_{2,1,1}$ subdrawings inside flag $F$ \\
+$w_p$, $D_{\mathrm{common}}$, $D_{\mathrm{tot}}$ & Multinomial color-partition weights, denominator $60{,}480$, and scaled $60{,}480\times 10^{12}$ \\
+$\alpha(D)$, $s_A, s_B, s$ & Bipartite $K_{2,2}$-crossing density and pairwise cyclic-rotation agreement densities \\
+$R(D)$, $V_X, V_Y, V_{\mathrm{avg}}$ & Ratio $\crnum(D)/Z(m,N)$, side rotation coherences, and average coherence $\frac{1}{2}(V_X+V_Y)$ \\
+$\gamma_8(c)$, $\gamma_8^{\mathrm{v2}}(0)$ & Order-$8$ two-color bipartite stability lower bounds ($\crnum/Z - c\,V_{\mathrm{avg}} \ge \gamma_8(c)-o(1)$) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Every good drawing $F$ of a tripartite subdrawing satisfies three exact topological constraints:
 \begin{enumerate}
